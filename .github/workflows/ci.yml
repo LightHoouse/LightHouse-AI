@@ -10,6 +10,10 @@ permissions:
   contents: read
   packages: write
 
+concurrency:
+  group: ai-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -39,3 +43,42 @@ jobs:
           context: .
           push: true
           tags: ghcr.io/lighthoouse/lighthouse-ai:${{ github.sha }}
+
+  deploy:
+    needs: container
+    if: github.ref == 'refs/heads/master' && vars.COOLIFY_APP_UUID != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Upload private runtime configuration
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          DEPLOY_SSH_TARGET: ${{ vars.DEPLOY_SSH_TARGET }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          LAB_AI_SERVICE_TOKEN: ${{ secrets.LAB_AI_SERVICE_TOKEN }}
+          LAB_AI_PROVIDER: ${{ vars.LAB_AI_PROVIDER }}
+          LAB_AI_BASE_URL: ${{ vars.LAB_AI_BASE_URL }}
+          LAB_AI_CHAT_MODEL: ${{ vars.LAB_AI_CHAT_MODEL }}
+          LAB_AI_EMBED_MODEL: ${{ vars.LAB_AI_EMBED_MODEL }}
+          LAB_AI_TEMPERATURE: ${{ vars.LAB_AI_TEMPERATURE }}
+        run: |
+          umask 077
+          export DEPLOY_KEY_FILE="$RUNNER_TEMP/deploy_key"
+          export DEPLOY_HOSTS_FILE="$RUNNER_TEMP/deploy_hosts"
+          trap 'rm -f "$DEPLOY_KEY_FILE" "$DEPLOY_HOSTS_FILE"' EXIT
+          printf '%s\n' "$DEPLOY_SSH_KEY" > "$DEPLOY_KEY_FILE"
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$DEPLOY_HOSTS_FILE"
+          node scripts/upload-runtime.mjs
+      - run: node scripts/deploy.mjs
+        env:
+          COOLIFY_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
+          COOLIFY_URL: ${{ vars.COOLIFY_URL }}
+          COOLIFY_APP_UUID: ${{ vars.COOLIFY_APP_UUID }}
+          HEALTH_URL: ${{ vars.HEALTH_URL }}

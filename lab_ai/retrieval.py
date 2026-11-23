@@ -74,8 +74,6 @@ class Retriever:
 
     def retrieve(self, snap: Snapshot) -> list[Candidate]:
         idxs = [i for i, s in enumerate(self.steps) if not snap.sessionId or s.sessionId == snap.sessionId]
-        if not idxs:  # unknown session id: search everything
-            idxs = list(range(len(self.steps)))
         if not idxs:
             return []
 

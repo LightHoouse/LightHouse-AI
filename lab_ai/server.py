@@ -6,7 +6,13 @@ Go side: POST /answer with a snapshot JSON, publish the returned command over MQ
 """
 from __future__ import annotations
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request, HTTPException
+from fastapi.responses import JSONResponse
+import os
+import secrets
+from .config import Config
+from .llm import OpenAILLM
+from .live import LiveRequest, select_live
 
 from .models import Snapshot
 from .pipeline import Pipeline, build_pipeline
@@ -14,6 +20,15 @@ from .pipeline import Pipeline, build_pipeline
 
 def create_app(pipeline: Pipeline | None = None) -> FastAPI:
     app = FastAPI(title="Lab Assistant AI")
+    @app.middleware('http')
+    async def authorize(request: Request, call_next):
+        if request.method != 'GET':
+            token=os.getenv('LAB_AI_SERVICE_TOKEN','')
+            if token and not secrets.compare_digest(request.headers.get('authorization',''), 'Bearer '+token):
+                return JSONResponse(status_code=401,content={'error':'unauthorized'})
+            if int(request.headers.get('content-length','0')) > 2_000_000:
+                return JSONResponse(status_code=413,content={'error':'request_too_large'})
+        return await call_next(request)
     state: dict[str, Pipeline] = {}
     if pipeline is not None:
         state["p"] = pipeline
@@ -30,6 +45,13 @@ def create_app(pipeline: Pipeline | None = None) -> FastAPI:
     @app.post("/answer")
     def answer(snap: Snapshot) -> dict:
         return get().answer(snap)
+
+    @app.post('/guide')
+    def guide(request: LiveRequest) -> dict:
+        try:
+            return select_live(request, OpenAILLM(Config.from_env()))
+        except Exception:
+            raise HTTPException(status_code=503,detail='AI selection unavailable')
 
     return app
 
