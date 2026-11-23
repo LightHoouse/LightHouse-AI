@@ -1,4 +1,4 @@
-﻿# Lighthouse AI 🔦
+# Lighthouse AI 🔦
 
 A grounded AI guide that turns student questions into the next recorded lab step.
 
@@ -40,7 +40,8 @@ The fake provider uses heuristic selection and word-based embeddings. Its result
 | Method | Path | Purpose |
 | --- | --- | --- |
 | GET | `/healthz` | Service liveness |
-| POST | `/answer` | Snapshot to guide command |
+| POST | `/answer` | Legacy fixture snapshot to guide command |
+| POST | `/guide` | Select from live recording steps supplied by the backend |
 
 See [snapshot](contracts/snapshot.template.json), [command](contracts/command.template.json), [acknowledgment](contracts/ack.template.json), and [shared types](contracts/types.ts) for the protocol. Template alternatives and angle-bracket placeholders must be replaced with real values.
 
@@ -52,9 +53,11 @@ API keys remain in the AI service. Never include them in the desktop installer. 
 
 ## Current status
 
-The service has offline and mocked provider tests, a fixture evaluation harness, and a Docker image workflow. It has not been deployed to the Lighthouse server. Retrieval currently uses a steps JSON file; live MongoDB recordings are not automatically ingested. Model performance on real classroom data remains unverified.
+The deployment target is https://lighthouse-ai.yanzz.dev. GitHub Actions tests the service, builds an image, uploads private runtime configuration through restricted SSH, and deploys to Coolify. API keys and `LAB_AI_SERVICE_TOKEN` live in GitHub Secrets; Coolify mounts `/opt/lighthouse-ai/runtime` without storing their values in its environment settings.
 
-Local injection checks are a first layer, not a complete defense. Redact personal data before sending snapshots. This service has no public authentication layer; keep it behind an authenticated backend or private network.
+`/guide` embeds the question and supplied recorded actions, retrieves candidates plus neighbors, and asks the model for a validated step reference. The authenticated backend limits candidates to one member's group and recording. `/answer` retains the fixture-based pipeline for compatibility. Unknown sessions never search other sessions.
+
+All POST endpoints require the service token in production. The backend sends `Authorization: Bearer <LAB_AI_SERVICE_TOKEN>`; desktop clients never receive this token. Health is public. The offline fixture evaluation is a baseline, not a measure of live classroom accuracy. Custom controls and unfamiliar workflows still need real-world evaluation.
 
 ## Project layout
 
