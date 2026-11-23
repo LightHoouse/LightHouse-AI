@@ -57,3 +57,17 @@ def test_stream_http_auth_and_midstream_failure(monkeypatch):
     events=[json.loads(line) for line in response.text.splitlines()]
     assert [e['type'] for e in events] == ['selection','delta','error']
     assert 'private provider detail' not in response.text
+
+
+def test_repeated_events_keep_cross_app_candidate():
+    import json
+    steps=[{'stepId':str(i),'seq':i+1,'process':'editor','event':'click','target':{'automationId':'save','name':'Save','controlType':'Button'}} for i in range(132)]
+    steps.append({'stepId':'export','seq':133,'process':'other-app','event':'click','target':{'automationId':'export','name':'Export report','controlType':'Button'}})
+    class Inspect(Model):
+        def embed(self,texts):return [[1,0] for _ in texts]
+        def chat_json(self,**kwargs):
+            candidates=json.loads(kwargs['user'])['candidates']
+            assert 'export' in {s['stepId'] for s in candidates}
+            return {'stepId':'export','explanation':'Buka aplikasi lainnya.'}
+    req=LiveRequest(question='Export report',steps=steps,activeProcess='editor',visibleNames=['Save'])
+    assert select_live(req,Inspect('export'))['stepId']=='export'

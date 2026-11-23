@@ -35,7 +35,7 @@ export interface ElementState {
 
 export interface Env {
   os: string;
-  dpi: number;
+  dpi: number | null;
   resolution: [number, number];
   monitorCount: number;
   locale: string;
@@ -47,7 +47,7 @@ export interface Env {
 export interface StepEvent {
   type: EventType;
   button: "left" | "right" | "middle" | null;
-  modifiers: string[];
+  modifiers: string[] | null;
   key: string | null;
   typedText: string | null; // null when typedTextSensitive is true
   typedTextSensitive: boolean;
@@ -58,9 +58,9 @@ export interface StepTarget {
   surface: Surface;
   window: {
     process: string;
-    className: string;
-    titlePattern: string;
-    appVersion: string;
+    className: string | null;
+    titlePattern: string | null;
+    appVersion: string | null;
   };
   web: {
     urlPattern: string | null;
@@ -90,7 +90,7 @@ export interface StepTarget {
     virtualized: boolean;
     itemKey: string | null;
   } | null;
-  bboxNorm: BBoxNorm;
+  bboxNorm: BBoxNorm | null;
 }
 
 export interface StateBlock {
@@ -112,8 +112,8 @@ export interface Step {
   target: StepTarget;
   context: {
     windowTitle: string;
-    preState: StateBlock & { requiredElements: string[] };
-    postState: StateBlock & { expectedElements: string[] };
+    preState: (StateBlock & { requiredElements: string[] }) | null;
+    postState: (StateBlock & { expectedElements: string[] }) | null;
   };
   semantics: {
     intent: string;
@@ -122,14 +122,14 @@ export interface Step {
     embeddingRef: string | null;
   };
   evidence: {
-    screenshotRef: string;
+    screenshotRef: string | null;
     elementCropRef: string | null;
     ocrNearby: string[];
   };
-  env: Env;
+  env: Env | null;
   meta: {
     recordedBy: string;
-    recorderVersion: string;
+    recorderVersion: string | null;
     reviewed: boolean;
     redactions: string[];
   };
@@ -152,10 +152,10 @@ export interface Snapshot {
   question: string;
   activeWindow: {
     process: string;
-    className: string;
+    className: string | null;
     title: string;
     urlPattern: string | null;
-    appVersion: string;
+    appVersion: string | null;
   };
   visibleElements: {
     role: string;
@@ -167,7 +167,7 @@ export interface Snapshot {
   recentActions: { type: EventType; elementName: string; ts: number }[];
   openWindows: { process: string; title: string }[];
   screenshotRef: string | null;
-  env: Env;
+  env: Env | null;
   privacy: { redacted: boolean; redactions: string[]; retentionDays: number };
 }
 
@@ -198,7 +198,7 @@ export interface Command {
     suggestedInput: string | null; // the recorded typed text when not marked sensitive, otherwise null
   };
   locators: Locator[];
-  window: { process: string; titlePattern: string; urlPattern: string | null };
+  window: { process: string; titlePattern: string | null; urlPattern: string | null };
   scrollContainer: {
     role: string;
     name: string;
