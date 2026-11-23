@@ -12,10 +12,11 @@ if (!deployment) throw new Error('No deployment ID');
 for (let i=0;i<90;i++) {
  const state=await api(`deployments/${deployment}`);
  if (state.status==='finished') {
-  const res=await fetch(health, {signal:AbortSignal.timeout(15000)});
-  const body=await res.json();
-  if(!res.ok || !body.ok) throw new Error('Deployment dependency smoke check failed');
-  console.log('Coolify deployment and public health check passed'); process.exit(0);
+  for(let attempt=0;attempt<24;attempt++) {
+   try{const res=await fetch(health,{signal:AbortSignal.timeout(10000)});const body=await res.json();if(res.ok&&body.ok){console.log('Coolify deployment and public HTTPS health check passed');process.exit(0);}}catch{}
+   await new Promise(resolve=>setTimeout(resolve,5000));
+  }
+  throw new Error('Public HTTPS readiness check failed');
  }
  if(['failed','cancelled'].includes(state.status)) throw new Error('Coolify deployment failed');
  await new Promise(resolve=>setTimeout(resolve,5000));
