@@ -1,0 +1,1962 @@
+[
+  {
+    "schemaVersion": 1,
+    "stepId": "s_0001",
+    "sessionId": "lab-net-01",
+    "seq": 1,
+    "prevStepId": null,
+    "nextStepId": "s_0002",
+    "prerequisites": [],
+    "ts": 1763800012,
+    "event": {
+      "type": "click",
+      "button": "left",
+      "modifiers": [],
+      "key": null,
+      "typedText": null,
+      "typedTextSensitive": false,
+      "scrollDelta": null
+    },
+    "target": {
+      "surface": "uia",
+      "window": {
+        "process": "explorer.exe",
+        "className": "ApplicationFrameWindow",
+        "titlePattern": "^Desktop.*",
+        "appVersion": "10.0.26100"
+      },
+      "web": {
+        "urlPattern": null,
+        "frames": [],
+        "shadowRoots": [],
+        "cssPath": null,
+        "xpath": null,
+        "testId": null,
+        "domId": null
+      },
+      "element": {
+        "automationId": "SettingsTile",
+        "role": "Button",
+        "name": "Settings",
+        "namePattern": null,
+        "text": "Settings",
+        "className": null,
+        "state": {
+          "enabled": true,
+          "selected": null
+        },
+        "indexInParent": null,
+        "supportedPatterns": []
+      },
+      "ancestors": [
+        {
+          "role": "Pane",
+          "name": "Desktop"
+        },
+        {
+          "role": "Window",
+          "name": "Desktop"
+        }
+      ],
+      "scrollContainer": null,
+      "bboxNorm": [
+        0.12,
+        0.15,
+        0.2,
+        0.05
+      ]
+    },
+    "context": {
+      "windowTitle": "Desktop",
+      "preState": {
+        "windowTitle": "Desktop",
+        "urlPattern": null,
+        "visibleNames": [
+          "Start",
+          "Search",
+          "Settings",
+          "Taskbar"
+        ],
+        "requiredElements": [
+          "Start",
+          "Search",
+          "Settings",
+          "Taskbar"
+        ]
+      },
+      "postState": {
+        "windowTitle": "Settings",
+        "urlPattern": null,
+        "visibleNames": [
+          "Home",
+          "System",
+          "Bluetooth & devices",
+          "Network & internet",
+          "Personalization"
+        ],
+        "expectedElements": [
+          "Home",
+          "System",
+          "Bluetooth & devices",
+          "Network & internet",
+          "Personalization"
+        ]
+      }
+    },
+    "semantics": {
+      "intent": "Open the Settings app from the Start menu.",
+      "section": "Set a manual DNS server",
+      "tags": [
+        "dns",
+        "network",
+        "settings"
+      ],
+      "embeddingRef": null
+    },
+    "evidence": {
+      "screenshotRef": "gridfs://shots/s_0001_full.png",
+      "elementCropRef": "gridfs://shots/s_0001_el.png",
+      "ocrNearby": []
+    },
+    "env": {
+      "os": "Windows 11 24H2",
+      "dpi": 1.25,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "monitorCount": 1,
+      "locale": "en-US",
+      "theme": "light"
+    },
+    "meta": {
+      "recordedBy": "aslab-01",
+      "recorderVersion": "0.1.0",
+      "reviewed": true,
+      "redactions": []
+    },
+    "health": {
+      "replaySuccesses": 0,
+      "replayFailures": 0,
+      "lastStrategyUsed": null,
+      "lastVerifiedAt": null
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "stepId": "s_0002",
+    "sessionId": "lab-net-01",
+    "seq": 2,
+    "prevStepId": "s_0001",
+    "nextStepId": "s_0003",
+    "prerequisites": [
+      "s_0001"
+    ],
+    "ts": 1763800024,
+    "event": {
+      "type": "click",
+      "button": "left",
+      "modifiers": [],
+      "key": null,
+      "typedText": null,
+      "typedTextSensitive": false,
+      "scrollDelta": null
+    },
+    "target": {
+      "surface": "uia",
+      "window": {
+        "process": "SystemSettings.exe",
+        "className": "ApplicationFrameWindow",
+        "titlePattern": "^Settings.*",
+        "appVersion": "10.0.26100"
+      },
+      "web": {
+        "urlPattern": null,
+        "frames": [],
+        "shadowRoots": [],
+        "cssPath": null,
+        "xpath": null,
+        "testId": null,
+        "domId": null
+      },
+      "element": {
+        "automationId": "NavNetwork",
+        "role": "ListItem",
+        "name": "Network & internet",
+        "namePattern": null,
+        "text": "Network & internet",
+        "className": null,
+        "state": {
+          "enabled": true,
+          "selected": null
+        },
+        "indexInParent": null,
+        "supportedPatterns": []
+      },
+      "ancestors": [
+        {
+          "role": "Pane",
+          "name": "Settings"
+        },
+        {
+          "role": "Window",
+          "name": "Settings"
+        }
+      ],
+      "scrollContainer": null,
+      "bboxNorm": [
+        0.12,
+        0.2,
+        0.2,
+        0.05
+      ]
+    },
+    "context": {
+      "windowTitle": "Settings",
+      "preState": {
+        "windowTitle": "Settings",
+        "urlPattern": null,
+        "visibleNames": [
+          "Home",
+          "System",
+          "Bluetooth & devices",
+          "Network & internet",
+          "Personalization"
+        ],
+        "requiredElements": [
+          "Home",
+          "System",
+          "Bluetooth & devices",
+          "Network & internet",
+          "Personalization"
+        ]
+      },
+      "postState": {
+        "windowTitle": "Settings",
+        "urlPattern": null,
+        "visibleNames": [
+          "Wi-Fi",
+          "Ethernet",
+          "VPN",
+          "Advanced network settings"
+        ],
+        "expectedElements": [
+          "Wi-Fi",
+          "Ethernet",
+          "VPN",
+          "Advanced network settings"
+        ]
+      }
+    },
+    "semantics": {
+      "intent": "Open the Network & internet page in Settings.",
+      "section": "Set a manual DNS server",
+      "tags": [
+        "dns",
+        "network",
+        "settings"
+      ],
+      "embeddingRef": null
+    },
+    "evidence": {
+      "screenshotRef": "gridfs://shots/s_0002_full.png",
+      "elementCropRef": "gridfs://shots/s_0002_el.png",
+      "ocrNearby": []
+    },
+    "env": {
+      "os": "Windows 11 24H2",
+      "dpi": 1.25,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "monitorCount": 1,
+      "locale": "en-US",
+      "theme": "light"
+    },
+    "meta": {
+      "recordedBy": "aslab-01",
+      "recorderVersion": "0.1.0",
+      "reviewed": true,
+      "redactions": []
+    },
+    "health": {
+      "replaySuccesses": 0,
+      "replayFailures": 0,
+      "lastStrategyUsed": null,
+      "lastVerifiedAt": null
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "stepId": "s_0003",
+    "sessionId": "lab-net-01",
+    "seq": 3,
+    "prevStepId": "s_0002",
+    "nextStepId": "s_0004",
+    "prerequisites": [
+      "s_0001",
+      "s_0002"
+    ],
+    "ts": 1763800036,
+    "event": {
+      "type": "click",
+      "button": "left",
+      "modifiers": [],
+      "key": null,
+      "typedText": null,
+      "typedTextSensitive": false,
+      "scrollDelta": null
+    },
+    "target": {
+      "surface": "uia",
+      "window": {
+        "process": "SystemSettings.exe",
+        "className": "ApplicationFrameWindow",
+        "titlePattern": "^Settings.*",
+        "appVersion": "10.0.26100"
+      },
+      "web": {
+        "urlPattern": null,
+        "frames": [],
+        "shadowRoots": [],
+        "cssPath": null,
+        "xpath": null,
+        "testId": null,
+        "domId": null
+      },
+      "element": {
+        "automationId": "WifiEntry",
+        "role": "ListItem",
+        "name": "Wi-Fi",
+        "namePattern": null,
+        "text": "Wi-Fi",
+        "className": null,
+        "state": {
+          "enabled": true,
+          "selected": null
+        },
+        "indexInParent": null,
+        "supportedPatterns": []
+      },
+      "ancestors": [
+        {
+          "role": "Pane",
+          "name": "Settings"
+        },
+        {
+          "role": "Window",
+          "name": "Settings"
+        }
+      ],
+      "scrollContainer": null,
+      "bboxNorm": [
+        0.12,
+        0.25,
+        0.2,
+        0.05
+      ]
+    },
+    "context": {
+      "windowTitle": "Settings",
+      "preState": {
+        "windowTitle": "Settings",
+        "urlPattern": null,
+        "visibleNames": [
+          "Wi-Fi",
+          "Ethernet",
+          "VPN",
+          "Advanced network settings"
+        ],
+        "requiredElements": [
+          "Wi-Fi",
+          "Ethernet",
+          "VPN",
+          "Advanced network settings"
+        ]
+      },
+      "postState": {
+        "windowTitle": "Settings",
+        "urlPattern": null,
+        "visibleNames": [
+          "Wi-Fi",
+          "Manage known networks",
+          "Random hardware addresses",
+          "Network & internet"
+        ],
+        "expectedElements": [
+          "Wi-Fi",
+          "Manage known networks",
+          "Random hardware addresses",
+          "Network & internet"
+        ]
+      }
+    },
+    "semantics": {
+      "intent": "Open the Wi-Fi settings page.",
+      "section": "Set a manual DNS server",
+      "tags": [
+        "dns",
+        "network",
+        "settings"
+      ],
+      "embeddingRef": null
+    },
+    "evidence": {
+      "screenshotRef": "gridfs://shots/s_0003_full.png",
+      "elementCropRef": "gridfs://shots/s_0003_el.png",
+      "ocrNearby": []
+    },
+    "env": {
+      "os": "Windows 11 24H2",
+      "dpi": 1.25,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "monitorCount": 1,
+      "locale": "en-US",
+      "theme": "light"
+    },
+    "meta": {
+      "recordedBy": "aslab-01",
+      "recorderVersion": "0.1.0",
+      "reviewed": true,
+      "redactions": []
+    },
+    "health": {
+      "replaySuccesses": 0,
+      "replayFailures": 0,
+      "lastStrategyUsed": null,
+      "lastVerifiedAt": null
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "stepId": "s_0004",
+    "sessionId": "lab-net-01",
+    "seq": 4,
+    "prevStepId": "s_0003",
+    "nextStepId": "s_0005",
+    "prerequisites": [
+      "s_0001",
+      "s_0002",
+      "s_0003"
+    ],
+    "ts": 1763800048,
+    "event": {
+      "type": "scroll",
+      "button": null,
+      "modifiers": [],
+      "key": null,
+      "typedText": null,
+      "typedTextSensitive": false,
+      "scrollDelta": [
+        0,
+        -3
+      ]
+    },
+    "target": {
+      "surface": "uia",
+      "window": {
+        "process": "SystemSettings.exe",
+        "className": "ApplicationFrameWindow",
+        "titlePattern": "^Settings.*",
+        "appVersion": "10.0.26100"
+      },
+      "web": {
+        "urlPattern": null,
+        "frames": [],
+        "shadowRoots": [],
+        "cssPath": null,
+        "xpath": null,
+        "testId": null,
+        "domId": null
+      },
+      "element": {
+        "automationId": "HardwareProps",
+        "role": "ListItem",
+        "name": "Hardware properties",
+        "namePattern": null,
+        "text": "Hardware properties",
+        "className": null,
+        "state": {
+          "enabled": true,
+          "selected": null
+        },
+        "indexInParent": null,
+        "supportedPatterns": []
+      },
+      "ancestors": [
+        {
+          "role": "Pane",
+          "name": "Settings"
+        },
+        {
+          "role": "Window",
+          "name": "Settings"
+        }
+      ],
+      "scrollContainer": {
+        "role": "Pane",
+        "name": "Wi-Fi page",
+        "direction": "vertical",
+        "virtualized": false,
+        "itemKey": null
+      },
+      "bboxNorm": [
+        0.12,
+        0.3,
+        0.2,
+        0.05
+      ]
+    },
+    "context": {
+      "windowTitle": "Settings",
+      "preState": {
+        "windowTitle": "Settings",
+        "urlPattern": null,
+        "visibleNames": [
+          "Wi-Fi",
+          "Manage known networks",
+          "Random hardware addresses",
+          "Network & internet"
+        ],
+        "requiredElements": [
+          "Wi-Fi",
+          "Manage known networks",
+          "Random hardware addresses",
+          "Network & internet"
+        ]
+      },
+      "postState": {
+        "windowTitle": "Settings",
+        "urlPattern": null,
+        "visibleNames": [
+          "Manage known networks",
+          "Random hardware addresses",
+          "Hardware properties"
+        ],
+        "expectedElements": [
+          "Manage known networks",
+          "Random hardware addresses",
+          "Hardware properties"
+        ]
+      }
+    },
+    "semantics": {
+      "intent": "Scroll down to the Hardware properties section.",
+      "section": "Set a manual DNS server",
+      "tags": [
+        "dns",
+        "network",
+        "settings"
+      ],
+      "embeddingRef": null
+    },
+    "evidence": {
+      "screenshotRef": "gridfs://shots/s_0004_full.png",
+      "elementCropRef": "gridfs://shots/s_0004_el.png",
+      "ocrNearby": []
+    },
+    "env": {
+      "os": "Windows 11 24H2",
+      "dpi": 1.25,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "monitorCount": 1,
+      "locale": "en-US",
+      "theme": "light"
+    },
+    "meta": {
+      "recordedBy": "aslab-01",
+      "recorderVersion": "0.1.0",
+      "reviewed": true,
+      "redactions": []
+    },
+    "health": {
+      "replaySuccesses": 0,
+      "replayFailures": 0,
+      "lastStrategyUsed": null,
+      "lastVerifiedAt": null
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "stepId": "s_0005",
+    "sessionId": "lab-net-01",
+    "seq": 5,
+    "prevStepId": "s_0004",
+    "nextStepId": "s_0006",
+    "prerequisites": [
+      "s_0001",
+      "s_0002",
+      "s_0003",
+      "s_0004"
+    ],
+    "ts": 1763800060,
+    "event": {
+      "type": "click",
+      "button": "left",
+      "modifiers": [],
+      "key": null,
+      "typedText": null,
+      "typedTextSensitive": false,
+      "scrollDelta": null
+    },
+    "target": {
+      "surface": "uia",
+      "window": {
+        "process": "SystemSettings.exe",
+        "className": "ApplicationFrameWindow",
+        "titlePattern": "^Settings.*",
+        "appVersion": "10.0.26100"
+      },
+      "web": {
+        "urlPattern": null,
+        "frames": [],
+        "shadowRoots": [],
+        "cssPath": null,
+        "xpath": null,
+        "testId": null,
+        "domId": null
+      },
+      "element": {
+        "automationId": "HardwareProps",
+        "role": "ListItem",
+        "name": "Hardware properties",
+        "namePattern": null,
+        "text": "Hardware properties",
+        "className": null,
+        "state": {
+          "enabled": true,
+          "selected": null
+        },
+        "indexInParent": null,
+        "supportedPatterns": []
+      },
+      "ancestors": [
+        {
+          "role": "Pane",
+          "name": "Settings"
+        },
+        {
+          "role": "Window",
+          "name": "Settings"
+        }
+      ],
+      "scrollContainer": null,
+      "bboxNorm": [
+        0.12,
+        0.35,
+        0.2,
+        0.05
+      ]
+    },
+    "context": {
+      "windowTitle": "Settings",
+      "preState": {
+        "windowTitle": "Settings",
+        "urlPattern": null,
+        "visibleNames": [
+          "Manage known networks",
+          "Random hardware addresses",
+          "Hardware properties"
+        ],
+        "requiredElements": [
+          "Manage known networks",
+          "Random hardware addresses",
+          "Hardware properties"
+        ]
+      },
+      "postState": {
+        "windowTitle": "Settings",
+        "urlPattern": null,
+        "visibleNames": [
+          "DNS server assignment",
+          "Automatic (DHCP)",
+          "Edit",
+          "IPv4 address"
+        ],
+        "expectedElements": [
+          "DNS server assignment",
+          "Automatic (DHCP)",
+          "Edit",
+          "IPv4 address"
+        ]
+      }
+    },
+    "semantics": {
+      "intent": "Open Hardware properties to see the DNS server assignment.",
+      "section": "Set a manual DNS server",
+      "tags": [
+        "dns",
+        "network",
+        "settings"
+      ],
+      "embeddingRef": null
+    },
+    "evidence": {
+      "screenshotRef": "gridfs://shots/s_0005_full.png",
+      "elementCropRef": "gridfs://shots/s_0005_el.png",
+      "ocrNearby": []
+    },
+    "env": {
+      "os": "Windows 11 24H2",
+      "dpi": 1.25,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "monitorCount": 1,
+      "locale": "en-US",
+      "theme": "light"
+    },
+    "meta": {
+      "recordedBy": "aslab-01",
+      "recorderVersion": "0.1.0",
+      "reviewed": true,
+      "redactions": []
+    },
+    "health": {
+      "replaySuccesses": 0,
+      "replayFailures": 0,
+      "lastStrategyUsed": null,
+      "lastVerifiedAt": null
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "stepId": "s_0006",
+    "sessionId": "lab-net-01",
+    "seq": 6,
+    "prevStepId": "s_0005",
+    "nextStepId": "s_0007",
+    "prerequisites": [
+      "s_0001",
+      "s_0002",
+      "s_0003",
+      "s_0004",
+      "s_0005"
+    ],
+    "ts": 1763800072,
+    "event": {
+      "type": "click",
+      "button": "left",
+      "modifiers": [],
+      "key": null,
+      "typedText": null,
+      "typedTextSensitive": false,
+      "scrollDelta": null
+    },
+    "target": {
+      "surface": "uia",
+      "window": {
+        "process": "SystemSettings.exe",
+        "className": "ApplicationFrameWindow",
+        "titlePattern": "^Settings.*",
+        "appVersion": "10.0.26100"
+      },
+      "web": {
+        "urlPattern": null,
+        "frames": [],
+        "shadowRoots": [],
+        "cssPath": null,
+        "xpath": null,
+        "testId": null,
+        "domId": null
+      },
+      "element": {
+        "automationId": "EditDnsButton",
+        "role": "Button",
+        "name": "Edit",
+        "namePattern": null,
+        "text": "Edit",
+        "className": null,
+        "state": {
+          "enabled": true,
+          "selected": null
+        },
+        "indexInParent": null,
+        "supportedPatterns": []
+      },
+      "ancestors": [
+        {
+          "role": "Pane",
+          "name": "Settings"
+        },
+        {
+          "role": "Window",
+          "name": "Settings"
+        }
+      ],
+      "scrollContainer": null,
+      "bboxNorm": [
+        0.12,
+        0.4,
+        0.2,
+        0.05
+      ]
+    },
+    "context": {
+      "windowTitle": "Settings",
+      "preState": {
+        "windowTitle": "Settings",
+        "urlPattern": null,
+        "visibleNames": [
+          "DNS server assignment",
+          "Automatic (DHCP)",
+          "Edit",
+          "IPv4 address"
+        ],
+        "requiredElements": [
+          "DNS server assignment",
+          "Automatic (DHCP)",
+          "Edit",
+          "IPv4 address"
+        ]
+      },
+      "postState": {
+        "windowTitle": "Edit DNS settings",
+        "urlPattern": null,
+        "visibleNames": [
+          "Edit DNS settings",
+          "Automatic (DHCP)",
+          "Save",
+          "Cancel"
+        ],
+        "expectedElements": [
+          "Edit DNS settings",
+          "Automatic (DHCP)",
+          "Save",
+          "Cancel"
+        ]
+      }
+    },
+    "semantics": {
+      "intent": "Click Edit next to DNS server assignment.",
+      "section": "Set a manual DNS server",
+      "tags": [
+        "dns",
+        "network",
+        "settings"
+      ],
+      "embeddingRef": null
+    },
+    "evidence": {
+      "screenshotRef": "gridfs://shots/s_0006_full.png",
+      "elementCropRef": "gridfs://shots/s_0006_el.png",
+      "ocrNearby": []
+    },
+    "env": {
+      "os": "Windows 11 24H2",
+      "dpi": 1.25,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "monitorCount": 1,
+      "locale": "en-US",
+      "theme": "light"
+    },
+    "meta": {
+      "recordedBy": "aslab-01",
+      "recorderVersion": "0.1.0",
+      "reviewed": true,
+      "redactions": []
+    },
+    "health": {
+      "replaySuccesses": 0,
+      "replayFailures": 0,
+      "lastStrategyUsed": null,
+      "lastVerifiedAt": null
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "stepId": "s_0007",
+    "sessionId": "lab-net-01",
+    "seq": 7,
+    "prevStepId": "s_0006",
+    "nextStepId": "s_0008",
+    "prerequisites": [
+      "s_0001",
+      "s_0002",
+      "s_0003",
+      "s_0004",
+      "s_0005",
+      "s_0006"
+    ],
+    "ts": 1763800084,
+    "event": {
+      "type": "click",
+      "button": "left",
+      "modifiers": [],
+      "key": null,
+      "typedText": null,
+      "typedTextSensitive": false,
+      "scrollDelta": null
+    },
+    "target": {
+      "surface": "uia",
+      "window": {
+        "process": "SystemSettings.exe",
+        "className": "ApplicationFrameWindow",
+        "titlePattern": "^Edit DNS settings.*",
+        "appVersion": "10.0.26100"
+      },
+      "web": {
+        "urlPattern": null,
+        "frames": [],
+        "shadowRoots": [],
+        "cssPath": null,
+        "xpath": null,
+        "testId": null,
+        "domId": null
+      },
+      "element": {
+        "automationId": "DnsModeManual",
+        "role": "ComboBoxItem",
+        "name": "Manual",
+        "namePattern": null,
+        "text": "Manual",
+        "className": null,
+        "state": {
+          "enabled": true,
+          "selected": null
+        },
+        "indexInParent": null,
+        "supportedPatterns": []
+      },
+      "ancestors": [
+        {
+          "role": "Pane",
+          "name": "Edit DNS settings"
+        },
+        {
+          "role": "Window",
+          "name": "Edit DNS settings"
+        }
+      ],
+      "scrollContainer": null,
+      "bboxNorm": [
+        0.12,
+        0.45,
+        0.2,
+        0.05
+      ]
+    },
+    "context": {
+      "windowTitle": "Edit DNS settings",
+      "preState": {
+        "windowTitle": "Edit DNS settings",
+        "urlPattern": null,
+        "visibleNames": [
+          "Edit DNS settings",
+          "Automatic (DHCP)",
+          "Save",
+          "Cancel"
+        ],
+        "requiredElements": [
+          "Edit DNS settings",
+          "Automatic (DHCP)",
+          "Save",
+          "Cancel"
+        ]
+      },
+      "postState": {
+        "windowTitle": "Edit DNS settings",
+        "urlPattern": null,
+        "visibleNames": [
+          "Edit DNS settings",
+          "Manual",
+          "IPv4",
+          "IPv6",
+          "Save",
+          "Cancel"
+        ],
+        "expectedElements": [
+          "Edit DNS settings",
+          "Manual",
+          "IPv4",
+          "IPv6",
+          "Save",
+          "Cancel"
+        ]
+      }
+    },
+    "semantics": {
+      "intent": "Choose Manual in the Edit DNS settings dropdown.",
+      "section": "Set a manual DNS server",
+      "tags": [
+        "dns",
+        "network",
+        "settings"
+      ],
+      "embeddingRef": null
+    },
+    "evidence": {
+      "screenshotRef": "gridfs://shots/s_0007_full.png",
+      "elementCropRef": "gridfs://shots/s_0007_el.png",
+      "ocrNearby": []
+    },
+    "env": {
+      "os": "Windows 11 24H2",
+      "dpi": 1.25,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "monitorCount": 1,
+      "locale": "en-US",
+      "theme": "light"
+    },
+    "meta": {
+      "recordedBy": "aslab-01",
+      "recorderVersion": "0.1.0",
+      "reviewed": true,
+      "redactions": []
+    },
+    "health": {
+      "replaySuccesses": 0,
+      "replayFailures": 0,
+      "lastStrategyUsed": null,
+      "lastVerifiedAt": null
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "stepId": "s_0008",
+    "sessionId": "lab-net-01",
+    "seq": 8,
+    "prevStepId": "s_0007",
+    "nextStepId": "s_0009",
+    "prerequisites": [
+      "s_0001",
+      "s_0002",
+      "s_0003",
+      "s_0004",
+      "s_0005",
+      "s_0006",
+      "s_0007"
+    ],
+    "ts": 1763800096,
+    "event": {
+      "type": "click",
+      "button": "left",
+      "modifiers": [],
+      "key": null,
+      "typedText": null,
+      "typedTextSensitive": false,
+      "scrollDelta": null
+    },
+    "target": {
+      "surface": "uia",
+      "window": {
+        "process": "SystemSettings.exe",
+        "className": "ApplicationFrameWindow",
+        "titlePattern": "^Edit DNS settings.*",
+        "appVersion": "10.0.26100"
+      },
+      "web": {
+        "urlPattern": null,
+        "frames": [],
+        "shadowRoots": [],
+        "cssPath": null,
+        "xpath": null,
+        "testId": null,
+        "domId": null
+      },
+      "element": {
+        "automationId": "Ipv4Toggle",
+        "role": "Toggle",
+        "name": "IPv4",
+        "namePattern": null,
+        "text": "IPv4",
+        "className": null,
+        "state": {
+          "enabled": true,
+          "selected": null
+        },
+        "indexInParent": null,
+        "supportedPatterns": []
+      },
+      "ancestors": [
+        {
+          "role": "Pane",
+          "name": "Edit DNS settings"
+        },
+        {
+          "role": "Window",
+          "name": "Edit DNS settings"
+        }
+      ],
+      "scrollContainer": null,
+      "bboxNorm": [
+        0.12,
+        0.5,
+        0.2,
+        0.05
+      ]
+    },
+    "context": {
+      "windowTitle": "Edit DNS settings",
+      "preState": {
+        "windowTitle": "Edit DNS settings",
+        "urlPattern": null,
+        "visibleNames": [
+          "Edit DNS settings",
+          "Manual",
+          "IPv4",
+          "IPv6",
+          "Save",
+          "Cancel"
+        ],
+        "requiredElements": [
+          "Edit DNS settings",
+          "Manual",
+          "IPv4",
+          "IPv6",
+          "Save",
+          "Cancel"
+        ]
+      },
+      "postState": {
+        "windowTitle": "Edit DNS settings",
+        "urlPattern": null,
+        "visibleNames": [
+          "Edit DNS settings",
+          "Manual",
+          "IPv4",
+          "Preferred DNS",
+          "Alternate DNS",
+          "Save",
+          "Cancel"
+        ],
+        "expectedElements": [
+          "Edit DNS settings",
+          "Manual",
+          "IPv4",
+          "Preferred DNS",
+          "Alternate DNS",
+          "Save",
+          "Cancel"
+        ]
+      }
+    },
+    "semantics": {
+      "intent": "Turn the IPv4 switch on to enter DNS servers.",
+      "section": "Set a manual DNS server",
+      "tags": [
+        "dns",
+        "network",
+        "settings"
+      ],
+      "embeddingRef": null
+    },
+    "evidence": {
+      "screenshotRef": "gridfs://shots/s_0008_full.png",
+      "elementCropRef": "gridfs://shots/s_0008_el.png",
+      "ocrNearby": []
+    },
+    "env": {
+      "os": "Windows 11 24H2",
+      "dpi": 1.25,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "monitorCount": 1,
+      "locale": "en-US",
+      "theme": "light"
+    },
+    "meta": {
+      "recordedBy": "aslab-01",
+      "recorderVersion": "0.1.0",
+      "reviewed": true,
+      "redactions": []
+    },
+    "health": {
+      "replaySuccesses": 0,
+      "replayFailures": 0,
+      "lastStrategyUsed": null,
+      "lastVerifiedAt": null
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "stepId": "s_0009",
+    "sessionId": "lab-net-01",
+    "seq": 9,
+    "prevStepId": "s_0008",
+    "nextStepId": "s_0010",
+    "prerequisites": [
+      "s_0001",
+      "s_0002",
+      "s_0003",
+      "s_0004",
+      "s_0005",
+      "s_0006",
+      "s_0007",
+      "s_0008"
+    ],
+    "ts": 1763800108,
+    "event": {
+      "type": "type",
+      "button": null,
+      "modifiers": [],
+      "key": null,
+      "typedText": "8.8.8.8",
+      "typedTextSensitive": false,
+      "scrollDelta": null
+    },
+    "target": {
+      "surface": "uia",
+      "window": {
+        "process": "SystemSettings.exe",
+        "className": "ApplicationFrameWindow",
+        "titlePattern": "^Edit DNS settings.*",
+        "appVersion": "10.0.26100"
+      },
+      "web": {
+        "urlPattern": null,
+        "frames": [],
+        "shadowRoots": [],
+        "cssPath": null,
+        "xpath": null,
+        "testId": null,
+        "domId": null
+      },
+      "element": {
+        "automationId": "PreferredDns",
+        "role": "Edit",
+        "name": "Preferred DNS",
+        "namePattern": null,
+        "text": "Preferred DNS",
+        "className": null,
+        "state": {
+          "enabled": true,
+          "selected": null
+        },
+        "indexInParent": null,
+        "supportedPatterns": []
+      },
+      "ancestors": [
+        {
+          "role": "Pane",
+          "name": "Edit DNS settings"
+        },
+        {
+          "role": "Window",
+          "name": "Edit DNS settings"
+        }
+      ],
+      "scrollContainer": null,
+      "bboxNorm": [
+        0.12,
+        0.55,
+        0.2,
+        0.05
+      ]
+    },
+    "context": {
+      "windowTitle": "Edit DNS settings",
+      "preState": {
+        "windowTitle": "Edit DNS settings",
+        "urlPattern": null,
+        "visibleNames": [
+          "Edit DNS settings",
+          "Manual",
+          "IPv4",
+          "Preferred DNS",
+          "Alternate DNS",
+          "Save",
+          "Cancel"
+        ],
+        "requiredElements": [
+          "Edit DNS settings",
+          "Manual",
+          "IPv4",
+          "Preferred DNS",
+          "Alternate DNS",
+          "Save",
+          "Cancel"
+        ]
+      },
+      "postState": {
+        "windowTitle": "Edit DNS settings",
+        "urlPattern": null,
+        "visibleNames": [
+          "Preferred DNS",
+          "Alternate DNS",
+          "8.8.8.8",
+          "Save",
+          "Cancel"
+        ],
+        "expectedElements": [
+          "Preferred DNS",
+          "Alternate DNS",
+          "8.8.8.8",
+          "Save",
+          "Cancel"
+        ]
+      }
+    },
+    "semantics": {
+      "intent": "Type the preferred DNS server address into the Preferred DNS field.",
+      "section": "Set a manual DNS server",
+      "tags": [
+        "dns",
+        "network",
+        "settings"
+      ],
+      "embeddingRef": null
+    },
+    "evidence": {
+      "screenshotRef": "gridfs://shots/s_0009_full.png",
+      "elementCropRef": "gridfs://shots/s_0009_el.png",
+      "ocrNearby": []
+    },
+    "env": {
+      "os": "Windows 11 24H2",
+      "dpi": 1.25,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "monitorCount": 1,
+      "locale": "en-US",
+      "theme": "light"
+    },
+    "meta": {
+      "recordedBy": "aslab-01",
+      "recorderVersion": "0.1.0",
+      "reviewed": true,
+      "redactions": []
+    },
+    "health": {
+      "replaySuccesses": 0,
+      "replayFailures": 0,
+      "lastStrategyUsed": null,
+      "lastVerifiedAt": null
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "stepId": "s_0010",
+    "sessionId": "lab-net-01",
+    "seq": 10,
+    "prevStepId": "s_0009",
+    "nextStepId": "s_0011",
+    "prerequisites": [
+      "s_0001",
+      "s_0002",
+      "s_0003",
+      "s_0004",
+      "s_0005",
+      "s_0006",
+      "s_0007",
+      "s_0008",
+      "s_0009"
+    ],
+    "ts": 1763800120,
+    "event": {
+      "type": "type",
+      "button": null,
+      "modifiers": [],
+      "key": null,
+      "typedText": "8.8.4.4",
+      "typedTextSensitive": false,
+      "scrollDelta": null
+    },
+    "target": {
+      "surface": "uia",
+      "window": {
+        "process": "SystemSettings.exe",
+        "className": "ApplicationFrameWindow",
+        "titlePattern": "^Edit DNS settings.*",
+        "appVersion": "10.0.26100"
+      },
+      "web": {
+        "urlPattern": null,
+        "frames": [],
+        "shadowRoots": [],
+        "cssPath": null,
+        "xpath": null,
+        "testId": null,
+        "domId": null
+      },
+      "element": {
+        "automationId": "AlternateDns",
+        "role": "Edit",
+        "name": "Alternate DNS",
+        "namePattern": null,
+        "text": "Alternate DNS",
+        "className": null,
+        "state": {
+          "enabled": true,
+          "selected": null
+        },
+        "indexInParent": null,
+        "supportedPatterns": []
+      },
+      "ancestors": [
+        {
+          "role": "Pane",
+          "name": "Edit DNS settings"
+        },
+        {
+          "role": "Window",
+          "name": "Edit DNS settings"
+        }
+      ],
+      "scrollContainer": null,
+      "bboxNorm": [
+        0.12,
+        0.6,
+        0.2,
+        0.05
+      ]
+    },
+    "context": {
+      "windowTitle": "Edit DNS settings",
+      "preState": {
+        "windowTitle": "Edit DNS settings",
+        "urlPattern": null,
+        "visibleNames": [
+          "Preferred DNS",
+          "Alternate DNS",
+          "8.8.8.8",
+          "Save",
+          "Cancel"
+        ],
+        "requiredElements": [
+          "Preferred DNS",
+          "Alternate DNS",
+          "8.8.8.8",
+          "Save",
+          "Cancel"
+        ]
+      },
+      "postState": {
+        "windowTitle": "Edit DNS settings",
+        "urlPattern": null,
+        "visibleNames": [
+          "Preferred DNS",
+          "Alternate DNS",
+          "8.8.8.8",
+          "8.8.4.4",
+          "Save",
+          "Cancel"
+        ],
+        "expectedElements": [
+          "Preferred DNS",
+          "Alternate DNS",
+          "8.8.8.8",
+          "8.8.4.4",
+          "Save",
+          "Cancel"
+        ]
+      }
+    },
+    "semantics": {
+      "intent": "Type the alternate DNS server address into the Alternate DNS field.",
+      "section": "Set a manual DNS server",
+      "tags": [
+        "dns",
+        "network",
+        "settings"
+      ],
+      "embeddingRef": null
+    },
+    "evidence": {
+      "screenshotRef": "gridfs://shots/s_0010_full.png",
+      "elementCropRef": "gridfs://shots/s_0010_el.png",
+      "ocrNearby": []
+    },
+    "env": {
+      "os": "Windows 11 24H2",
+      "dpi": 1.25,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "monitorCount": 1,
+      "locale": "en-US",
+      "theme": "light"
+    },
+    "meta": {
+      "recordedBy": "aslab-01",
+      "recorderVersion": "0.1.0",
+      "reviewed": true,
+      "redactions": []
+    },
+    "health": {
+      "replaySuccesses": 0,
+      "replayFailures": 0,
+      "lastStrategyUsed": null,
+      "lastVerifiedAt": null
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "stepId": "s_0011",
+    "sessionId": "lab-net-01",
+    "seq": 11,
+    "prevStepId": "s_0010",
+    "nextStepId": "s_0012",
+    "prerequisites": [
+      "s_0001",
+      "s_0002",
+      "s_0003",
+      "s_0004",
+      "s_0005",
+      "s_0006",
+      "s_0007",
+      "s_0008",
+      "s_0009",
+      "s_0010"
+    ],
+    "ts": 1763800132,
+    "event": {
+      "type": "click",
+      "button": "left",
+      "modifiers": [],
+      "key": null,
+      "typedText": null,
+      "typedTextSensitive": false,
+      "scrollDelta": null
+    },
+    "target": {
+      "surface": "uia",
+      "window": {
+        "process": "SystemSettings.exe",
+        "className": "ApplicationFrameWindow",
+        "titlePattern": "^Edit DNS settings.*",
+        "appVersion": "10.0.26100"
+      },
+      "web": {
+        "urlPattern": null,
+        "frames": [],
+        "shadowRoots": [],
+        "cssPath": null,
+        "xpath": null,
+        "testId": null,
+        "domId": null
+      },
+      "element": {
+        "automationId": "SaveButton",
+        "role": "Button",
+        "name": "Save",
+        "namePattern": null,
+        "text": "Save",
+        "className": null,
+        "state": {
+          "enabled": true,
+          "selected": null
+        },
+        "indexInParent": null,
+        "supportedPatterns": []
+      },
+      "ancestors": [
+        {
+          "role": "Pane",
+          "name": "Edit DNS settings"
+        },
+        {
+          "role": "Window",
+          "name": "Edit DNS settings"
+        }
+      ],
+      "scrollContainer": null,
+      "bboxNorm": [
+        0.12,
+        0.65,
+        0.2,
+        0.05
+      ]
+    },
+    "context": {
+      "windowTitle": "Edit DNS settings",
+      "preState": {
+        "windowTitle": "Edit DNS settings",
+        "urlPattern": null,
+        "visibleNames": [
+          "Preferred DNS",
+          "Alternate DNS",
+          "8.8.8.8",
+          "8.8.4.4",
+          "Save",
+          "Cancel"
+        ],
+        "requiredElements": [
+          "Preferred DNS",
+          "Alternate DNS",
+          "8.8.8.8",
+          "8.8.4.4",
+          "Save",
+          "Cancel"
+        ]
+      },
+      "postState": {
+        "windowTitle": "Settings",
+        "urlPattern": null,
+        "visibleNames": [
+          "DNS server assignment",
+          "Manual",
+          "8.8.8.8",
+          "8.8.4.4",
+          "Edit"
+        ],
+        "expectedElements": [
+          "DNS server assignment",
+          "Manual",
+          "8.8.8.8",
+          "8.8.4.4",
+          "Edit"
+        ]
+      }
+    },
+    "semantics": {
+      "intent": "Click Save to apply the new DNS settings.",
+      "section": "Set a manual DNS server",
+      "tags": [
+        "dns",
+        "network",
+        "settings"
+      ],
+      "embeddingRef": null
+    },
+    "evidence": {
+      "screenshotRef": "gridfs://shots/s_0011_full.png",
+      "elementCropRef": "gridfs://shots/s_0011_el.png",
+      "ocrNearby": []
+    },
+    "env": {
+      "os": "Windows 11 24H2",
+      "dpi": 1.25,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "monitorCount": 1,
+      "locale": "en-US",
+      "theme": "light"
+    },
+    "meta": {
+      "recordedBy": "aslab-01",
+      "recorderVersion": "0.1.0",
+      "reviewed": true,
+      "redactions": []
+    },
+    "health": {
+      "replaySuccesses": 0,
+      "replayFailures": 0,
+      "lastStrategyUsed": null,
+      "lastVerifiedAt": null
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "stepId": "s_0012",
+    "sessionId": "lab-net-01",
+    "seq": 12,
+    "prevStepId": "s_0011",
+    "nextStepId": "s_0013",
+    "prerequisites": [
+      "s_0001",
+      "s_0002",
+      "s_0003",
+      "s_0004",
+      "s_0005",
+      "s_0006",
+      "s_0007",
+      "s_0008",
+      "s_0009",
+      "s_0010",
+      "s_0011"
+    ],
+    "ts": 1763800144,
+    "event": {
+      "type": "navigate",
+      "button": null,
+      "modifiers": [],
+      "key": null,
+      "typedText": null,
+      "typedTextSensitive": false,
+      "scrollDelta": null
+    },
+    "target": {
+      "surface": "uia",
+      "window": {
+        "process": "explorer.exe",
+        "className": "ApplicationFrameWindow",
+        "titlePattern": "^Settings.*",
+        "appVersion": "10.0.26100"
+      },
+      "web": {
+        "urlPattern": null,
+        "frames": [],
+        "shadowRoots": [],
+        "cssPath": null,
+        "xpath": null,
+        "testId": null,
+        "domId": null
+      },
+      "element": {
+        "automationId": "StartResultCmd",
+        "role": "ListItem",
+        "name": "Command Prompt",
+        "namePattern": null,
+        "text": "Command Prompt",
+        "className": null,
+        "state": {
+          "enabled": true,
+          "selected": null
+        },
+        "indexInParent": null,
+        "supportedPatterns": []
+      },
+      "ancestors": [
+        {
+          "role": "Pane",
+          "name": "Settings"
+        },
+        {
+          "role": "Window",
+          "name": "Settings"
+        }
+      ],
+      "scrollContainer": null,
+      "bboxNorm": [
+        0.12,
+        0.7,
+        0.2,
+        0.05
+      ]
+    },
+    "context": {
+      "windowTitle": "Settings",
+      "preState": {
+        "windowTitle": "Settings",
+        "urlPattern": null,
+        "visibleNames": [
+          "DNS server assignment",
+          "Manual",
+          "8.8.8.8",
+          "8.8.4.4",
+          "Edit"
+        ],
+        "requiredElements": [
+          "DNS server assignment",
+          "Manual",
+          "8.8.8.8",
+          "8.8.4.4",
+          "Edit"
+        ]
+      },
+      "postState": {
+        "windowTitle": "Command Prompt",
+        "urlPattern": null,
+        "visibleNames": [
+          "Command Prompt",
+          "C:\\Users\\budi>"
+        ],
+        "expectedElements": [
+          "Command Prompt",
+          "C:\\Users\\budi>"
+        ]
+      }
+    },
+    "semantics": {
+      "intent": "Open Command Prompt from Start search to verify the change.",
+      "section": "Set a manual DNS server",
+      "tags": [
+        "dns",
+        "network",
+        "settings"
+      ],
+      "embeddingRef": null
+    },
+    "evidence": {
+      "screenshotRef": "gridfs://shots/s_0012_full.png",
+      "elementCropRef": "gridfs://shots/s_0012_el.png",
+      "ocrNearby": []
+    },
+    "env": {
+      "os": "Windows 11 24H2",
+      "dpi": 1.25,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "monitorCount": 1,
+      "locale": "en-US",
+      "theme": "light"
+    },
+    "meta": {
+      "recordedBy": "aslab-01",
+      "recorderVersion": "0.1.0",
+      "reviewed": true,
+      "redactions": []
+    },
+    "health": {
+      "replaySuccesses": 0,
+      "replayFailures": 0,
+      "lastStrategyUsed": null,
+      "lastVerifiedAt": null
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "stepId": "s_0013",
+    "sessionId": "lab-net-01",
+    "seq": 13,
+    "prevStepId": "s_0012",
+    "nextStepId": null,
+    "prerequisites": [
+      "s_0001",
+      "s_0002",
+      "s_0003",
+      "s_0004",
+      "s_0005",
+      "s_0006",
+      "s_0007",
+      "s_0008",
+      "s_0009",
+      "s_0010",
+      "s_0011",
+      "s_0012"
+    ],
+    "ts": 1763800156,
+    "event": {
+      "type": "type",
+      "button": null,
+      "modifiers": [],
+      "key": null,
+      "typedText": "nslookup example.com",
+      "typedTextSensitive": false,
+      "scrollDelta": null
+    },
+    "target": {
+      "surface": "uia",
+      "window": {
+        "process": "cmd.exe",
+        "className": "ApplicationFrameWindow",
+        "titlePattern": "^Command Prompt.*",
+        "appVersion": "10.0.26100"
+      },
+      "web": {
+        "urlPattern": null,
+        "frames": [],
+        "shadowRoots": [],
+        "cssPath": null,
+        "xpath": null,
+        "testId": null,
+        "domId": null
+      },
+      "element": {
+        "automationId": null,
+        "role": "Edit",
+        "name": "Command Prompt",
+        "namePattern": null,
+        "text": "Command Prompt",
+        "className": null,
+        "state": {
+          "enabled": true,
+          "selected": null
+        },
+        "indexInParent": null,
+        "supportedPatterns": []
+      },
+      "ancestors": [
+        {
+          "role": "Pane",
+          "name": "Command Prompt"
+        },
+        {
+          "role": "Window",
+          "name": "Command Prompt"
+        }
+      ],
+      "scrollContainer": null,
+      "bboxNorm": [
+        0.12,
+        0.75,
+        0.2,
+        0.05
+      ]
+    },
+    "context": {
+      "windowTitle": "Command Prompt",
+      "preState": {
+        "windowTitle": "Command Prompt",
+        "urlPattern": null,
+        "visibleNames": [
+          "Command Prompt",
+          "C:\\Users\\budi>"
+        ],
+        "requiredElements": [
+          "Command Prompt",
+          "C:\\Users\\budi>"
+        ]
+      },
+      "postState": {
+        "windowTitle": "Command Prompt",
+        "urlPattern": null,
+        "visibleNames": [
+          "Command Prompt",
+          "Server:",
+          "Address:",
+          "Name:"
+        ],
+        "expectedElements": [
+          "Command Prompt",
+          "Server:",
+          "Address:",
+          "Name:"
+        ]
+      }
+    },
+    "semantics": {
+      "intent": "Run nslookup example.com in Command Prompt to confirm DNS works.",
+      "section": "Set a manual DNS server",
+      "tags": [
+        "dns",
+        "network",
+        "settings"
+      ],
+      "embeddingRef": null
+    },
+    "evidence": {
+      "screenshotRef": "gridfs://shots/s_0013_full.png",
+      "elementCropRef": "gridfs://shots/s_0013_el.png",
+      "ocrNearby": []
+    },
+    "env": {
+      "os": "Windows 11 24H2",
+      "dpi": 1.25,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "monitorCount": 1,
+      "locale": "en-US",
+      "theme": "light"
+    },
+    "meta": {
+      "recordedBy": "aslab-01",
+      "recorderVersion": "0.1.0",
+      "reviewed": true,
+      "redactions": []
+    },
+    "health": {
+      "replaySuccesses": 0,
+      "replayFailures": 0,
+      "lastStrategyUsed": null,
+      "lastVerifiedAt": null
+    }
+  }
+]

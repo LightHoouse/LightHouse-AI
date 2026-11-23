@@ -1,0 +1,7 @@
+.env
+data/.embedding_cache.json
+__pycache__/
+.pytest_cache/
+env/
+htmlcov/
+.coverage

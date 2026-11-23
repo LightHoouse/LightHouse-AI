@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "cmdId": "c_0000",
+  "studentId": "<student id>",
+  "ts": 0,
+
+  "ok": true,
+  "status": "shown | dismissed | failed | expired",
+
+  "resolution": {
+    "strategyUsed": 2,
+    "strategyKind": "role-name",
+    "surface": "uia | cdp | vision",
+    "attempts": [
+      { "rank": 1, "kind": "automationId", "found": false },
+      { "rank": 2, "kind": "role-name", "found": true }
+    ]
+  },
+
+  "verified": true,
+  "verification": {
+    "visible": true,
+    "insideContainer": true,
+    "nameMatches": true,
+    "postConditionMet": true
+  },
+
+  "matchedElement": {
+    "role": "<role>",
+    "name": "<name>",
+    "bboxNorm": [0, 0, 0, 0]
+  },
+
+  "error": null,
+
+  "snapshotRef": null,
+  "latencyMs": 0
+}

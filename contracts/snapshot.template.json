@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "snap_0000",
+  "studentId": "<student id>",
+  "sessionId": "<lab-session-id>",
+  "ts": 0,
+
+  "question": "<what the student typed or said to the LLM>",
+
+  "activeWindow": {
+    "process": "<exe name>",
+    "className": "<window class>",
+    "title": "<current window title>",
+    "urlPattern": null,
+    "appVersion": "<version>"
+  },
+
+  "visibleElements": [
+    { "role": "<role>", "name": "<name>", "automationId": null, "state": { "enabled": true, "selected": null } }
+  ],
+
+  "focusedElement": {
+    "role": "<role>",
+    "name": "<name>"
+  },
+
+  "recentActions": [
+    { "type": "click", "elementName": "<name>", "ts": 0 }
+  ],
+
+  "openWindows": [
+    { "process": "<exe name>", "title": "<title>" }
+  ],
+
+  "screenshotRef": "gridfs://snapshots/<snapshotId>.png",
+
+  "env": {
+    "os": "<e.g. Windows 11 24H2>",
+    "dpi": 1.0,
+    "resolution": [0, 0],
+    "monitorCount": 1,
+    "locale": "<e.g. id-ID>",
+    "theme": "light | dark | null"
+  },
+
+  "privacy": {
+    "redacted": true,
+    "redactions": [],
+    "retentionDays": 30
+  }
+}

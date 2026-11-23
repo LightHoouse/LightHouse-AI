@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "cmdId": "c_0000",
+  "sessionId": "<lab-session-id>",
+  "studentId": "<student id>",
+  "snapshotId": "snap_0000",
+  "issuedAt": 0,
+  "ttlMs": 30000,
+
+  "action": "pointTo | scrollTo | highlight | say",
+  "mode": "guide",
+
+  "stepRef": "s_0000",
+  "prerequisiteStepRefs": [],
+
+  "params": {
+    "scrollAlign": "center | start | end | nearest",
+    "smooth": true,
+    "pointer": { "style": "arrow | pulse | border", "durationMs": 800 },
+    "suggestedInput": null
+  },
+
+  "locators": [
+    { "kind": "automationId", "value": "<id>", "rank": 1 },
+    { "kind": "testId", "value": "<data-testid>", "rank": 2 },
+    { "kind": "role-name", "role": "<role>", "name": "<name>", "rank": 3 },
+    { "kind": "ancestors-text", "chain": ["<ancestor name>", "<ancestor name>"], "rank": 4 },
+    { "kind": "css", "value": "<selector>", "rank": 5 },
+    { "kind": "visual", "cropRef": "gridfs://shots/<stepId>_el.png", "relativeBox": [0, 0, 0, 0], "rank": 6 }
+  ],
+
+  "window": {
+    "process": "<exe name>",
+    "titlePattern": "<regex>",
+    "urlPattern": null
+  },
+
+  "scrollContainer": {
+    "role": "<role>",
+    "name": "<name>",
+    "direction": "vertical",
+    "virtualized": false
+  },
+
+  "verify": {
+    "visible": true,
+    "insideContainer": true,
+    "expectName": "<name>",
+    "expectRole": "<role>",
+    "postCondition": {
+      "windowTitle": null,
+      "visibleNames": []
+    }
+  },
+
+  "onFail": {
+    "retries": 1,
+    "fallbackStepRefs": [],
+    "returnSnapshot": true
+  },
+
+  "say": "<one short sentence: what the student should do>",
+  "detail": "<optional 1-3 sentences of extra explanation, or null>"
+}

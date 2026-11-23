@@ -1,0 +1,8 @@
+pydantic>=2
+openai>=1.66        # only needed for OpenAI/Responses API providers
+fastapi>=0.110      # only needed for the HTTP service
+uvicorn>=0.29       # only needed for the HTTP service
+python-dotenv>=1.0  # lets `uvicorn --env-file .env` load the API key
+httpx>=0.27         # used by the FastAPI test client
+pytest>=8.0
+pytest-cov
