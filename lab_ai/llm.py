@@ -103,6 +103,24 @@ class OpenAILLM:
         )
         return json.loads(res.output_text or "{}")
 
+    def stream_text(self, *, system: str, user: str):
+        kwargs = {} if self.cfg.temperature is None else {"temperature": self.cfg.temperature}
+        completed = False
+        with self.client.responses.create(
+            model=self.cfg.chat_model,
+            input=[{"role":"system","content":system},{"role":"user","content":user}],
+            stream=True, **kwargs,
+        ) as events:
+            for event in events:
+                if event.type == 'response.output_text.delta':
+                    yield event.delta
+                elif event.type == 'response.completed':
+                    completed = True
+                elif event.type in ('response.failed','response.incomplete','error'):
+                    raise RuntimeError('Provider stream failed')
+        if not completed:
+            raise RuntimeError('Provider stream ended before completion')
+
     def embed(self, texts: list[str]) -> list[list[float]]:
         res = self.client.embeddings.create(model=self.cfg.embed_model, input=texts)
         return [d.embedding for d in res.data]

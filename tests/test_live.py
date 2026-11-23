@@ -23,3 +23,37 @@ def test_service_requires_token(monkeypatch):
     assert client.get('/healthz').status_code==200
     assert client.post('/guide',json=request().model_dump()).status_code==401
     assert client.post('/answer',json={}).status_code==401
+
+class StreamingModel(Model):
+    def stream_text(self, **kwargs):
+        yield 'Klik '
+        yield 'Simpan.'
+
+
+def test_stream_validates_selection_before_text():
+    from lab_ai.live import stream_live
+    events = stream_live(request(), StreamingModel('one'))
+    assert next(events) == {'type':'selection','stepId':'one'}
+    assert next(events) == {'type':'delta','text':'Klik '}
+    assert next(events) == {'type':'delta','text':'Simpan.'}
+    assert next(events) == {'type':'done'}
+    with pytest.raises(ValueError):
+        list(stream_live(request(), StreamingModel('foreign')))
+    assert list(stream_live(request(), StreamingModel(None)))[0]['type'] == 'error'
+
+
+def test_stream_http_auth_and_midstream_failure(monkeypatch):
+    import lab_ai.server as server
+    class Broken(StreamingModel):
+        def stream_text(self, **kwargs):
+            yield 'Klik '
+            raise RuntimeError('private provider detail')
+    monkeypatch.setenv('LAB_AI_SERVICE_TOKEN','test-only')
+    monkeypatch.setattr(server, 'OpenAILLM', lambda cfg: Broken('one'))
+    client = TestClient(create_app())
+    assert client.post('/guide/stream',json=request().model_dump()).status_code == 401
+    response=client.post('/guide/stream',json=request().model_dump(),headers={'Authorization':'Bearer test-only'})
+    import json
+    events=[json.loads(line) for line in response.text.splitlines()]
+    assert [e['type'] for e in events] == ['selection','delta','error']
+    assert 'private provider detail' not in response.text

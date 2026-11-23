@@ -7,12 +7,13 @@ Go side: POST /answer with a snapshot JSON, publish the returned command over MQ
 from __future__ import annotations
 
 from fastapi import FastAPI, Request, HTTPException
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, StreamingResponse
+import json
 import os
 import secrets
 from .config import Config
 from .llm import OpenAILLM
-from .live import LiveRequest, select_live
+from .live import LiveRequest, select_live, stream_live
 
 from .models import Snapshot
 from .pipeline import Pipeline, build_pipeline
@@ -52,6 +53,16 @@ def create_app(pipeline: Pipeline | None = None) -> FastAPI:
             return select_live(request, OpenAILLM(Config.from_env()))
         except Exception:
             raise HTTPException(status_code=503,detail='AI selection unavailable')
+
+    @app.post('/guide/stream')
+    def guide_stream(request: LiveRequest):
+        def events():
+            try:
+                for event in stream_live(request, OpenAILLM(Config.from_env())):
+                    yield json.dumps(event,ensure_ascii=False)+'\n'
+            except Exception:
+                yield json.dumps({'type':'error','message':'AI terputus. Coba lagi.'})+'\n'
+        return StreamingResponse(events(),media_type='application/x-ndjson',headers={'Cache-Control':'no-cache, no-transform','X-Accel-Buffering':'no'})
 
     return app
 

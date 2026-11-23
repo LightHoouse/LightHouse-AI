@@ -75,3 +75,5 @@ eval.py             Fixture evaluation
 ## CI
 
 GitHub Actions runs tests and the fake-provider evaluation before publishing a commit-tagged container image to GHCR. AI production deployment is intentionally separate. Desktop downloads live in [LightHouse-App Releases](https://github.com/LightHoouse/LightHouse-App/releases).
+
+The authenticated POST /guide/stream endpoint validates a recorded step first, then streams plain-text explanation deltas as NDJSON. A done event is required; provider failures emit an error without exposing upstream details.
