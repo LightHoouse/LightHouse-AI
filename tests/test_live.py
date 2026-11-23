@@ -71,3 +71,11 @@ def test_repeated_events_keep_cross_app_candidate():
             return {'stepId':'export','explanation':'Buka aplikasi lainnya.'}
     req=LiveRequest(question='Export report',steps=steps,activeProcess='editor',visibleNames=['Save'])
     assert select_live(req,Inspect('export'))['stepId']=='export'
+
+
+def test_equivalent_target_prefers_active_app_but_unique_cross_app_stays():
+    base=request().steps[0].model_dump()
+    req=LiveRequest(question='Simpan',activeProcess='editor',steps=[{**base,'stepId':'other','process':'other'},{**base,'stepId':'active','process':'editor'}])
+    assert select_live(req,Model('other'))['stepId']=='active'
+    req.steps[1].target.automationId='different'
+    assert select_live(req,Model('other'))['stepId']=='other'
