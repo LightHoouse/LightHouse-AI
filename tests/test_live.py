@@ -79,3 +79,23 @@ def test_equivalent_target_prefers_active_app_but_unique_cross_app_stays():
     assert select_live(req,Model('other'))['stepId']=='active'
     req.steps[1].target.automationId='different'
     assert select_live(req,Model('other'))['stepId']=='other'
+
+
+@pytest.mark.parametrize('question,mode',[('eh tadi ngapain sih?','explain'),('alur awalnya gimana?','explain'),('simpan apaan?','clarify')])
+def test_conversational_answers_receive_ordered_context_and_history(question,mode):
+    from lab_ai.live import stream_live
+    import json
+    req=LiveRequest.model_validate({**request().model_dump(),'question':question,'history':[{'role':'user','content':'cara simpan?'},{'role':'assistant','content':'Klik Simpan.'}]})
+    class ContextModel(Model):
+        def chat_json(self,**kwargs):return {'stepId':None,'mode':mode}
+        def stream_text(self,**kwargs):
+            context=json.loads(kwargs['user'])
+            assert context['mode']==mode
+            assert context['timeline'][0]['target']['name']=='Simpan'
+            assert len(context['history'])==2
+            assert 'never invent file names' in kwargs['system']
+            yield 'Rekaman menunjukkan tombol Simpan, tetapi isi dokumennya tidak tercatat.'
+    req=LiveRequest.model_validate(req.model_dump())
+    events=list(stream_live(req,ContextModel(None)))
+    assert events[0]=={'type':'selection','stepId':None,'mode':mode}
+    assert events[-1]['type']=='done'
