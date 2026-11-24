@@ -15,7 +15,7 @@ class RecordedStep(BaseModel):
     stepId: str = Field(max_length=80)
     seq: int
     process: str = Field(default='',max_length=120)
-    event: Literal['click','doubleClick','rightClick','scroll','type']
+    event: Literal['click','doubleClick','rightClick','scroll','type','dragDrop']
     target: Target
 
 class LiveRequest(BaseModel):
