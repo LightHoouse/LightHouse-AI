@@ -15,8 +15,10 @@ class RecordedStep(BaseModel):
     stepId: str = Field(max_length=80)
     seq: int
     process: str = Field(default='',max_length=120)
-    event: Literal['click','doubleClick','rightClick','scroll','type','dragDrop']
+    event: Literal['click','doubleClick','rightClick','scroll','type','dragDrop','keypress']
     target: Target
+    key: str | None = Field(default=None,max_length=20)
+    modifiers: list[str] = Field(default_factory=list,max_length=5)
 
 class LiveRequest(BaseModel):
     question: str = Field(min_length=1,max_length=1000)
@@ -25,7 +27,7 @@ class LiveRequest(BaseModel):
     activeProcess: str = Field(default='',max_length=120)
 
 def select_live(request: LiveRequest, llm: LLM, selection_only: bool = False) -> dict:
-    texts=[f'{s.process} {s.event} {s.target.controlType} {s.target.name} {s.target.automationId}' for s in request.steps]
+    texts=[f'{s.process} {s.event} {'+'.join(s.modifiers)} {s.key or ''} {s.target.controlType} {s.target.name} {s.target.automationId}' for s in request.steps]
     vectors=[normalize(v) for v in llm.embed([request.question]+texts)]
     visible={n.casefold() for n in request.visibleNames}
     ranked=sorted(range(len(texts)),key=lambda i:cosine(vectors[0],vectors[i+1])+(0.1 if request.steps[i].target.name.casefold() in visible else 0)+(0.1 if request.activeProcess and request.steps[i].process==request.activeProcess else 0),reverse=True)
@@ -34,7 +36,7 @@ def select_live(request: LiveRequest, llm: LLM, selection_only: bool = False) ->
     signatures=set()
     for i in ranked:
         step=request.steps[i]
-        signature=(step.process,step.event,step.target.automationId,step.target.name,step.target.controlType)
+        signature=(step.process,step.event,step.target.automationId,step.target.name,step.target.controlType,step.key,tuple(step.modifiers))
         if signature not in signatures:
             signatures.add(signature)
             diverse.append(i)
@@ -56,7 +58,7 @@ def select_live(request: LiveRequest, llm: LLM, selection_only: bool = False) ->
         raise ValueError('Model selected a step outside the supplied candidates')
     chosen=next((s for s in request.steps if s.stepId==step_id),None)
     if chosen and request.activeProcess and chosen.process!=request.activeProcess:
-        equivalent=next((s for s in request.steps if s.process==request.activeProcess and s.event==chosen.event and s.target==chosen.target),None)
+        equivalent=next((s for s in request.steps if s.process==request.activeProcess and s.event==chosen.event and s.target==chosen.target and s.key==chosen.key and s.modifiers==chosen.modifiers),None)
         if equivalent:
             step_id=equivalent.stepId
     return {'stepId':step_id,'explanation':str(result.get('explanation',''))[:600],'source':'ai'}
