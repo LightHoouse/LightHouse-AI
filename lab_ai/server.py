@@ -12,7 +12,7 @@ import json
 import os
 import secrets
 from .config import Config
-from .llm import OpenAILLM
+from .llm import CachedEmbedder, OpenAILLM
 from .live import LiveRequest, select_live, stream_live
 
 from .models import Snapshot
@@ -47,10 +47,24 @@ def create_app(pipeline: Pipeline | None = None) -> FastAPI:
     def answer(snap: Snapshot) -> dict:
         return get().answer(snap)
 
+    live_cache: dict[str, CachedEmbedder] = {}
+
+    def get_live_llm():
+        cfg = Config.from_env()
+        inner = OpenAILLM(cfg)
+        model_key = f"{cfg.base_url}:{cfg.embed_model}" if cfg.base_url else cfg.embed_model
+        cached = live_cache.get(model_key)
+        if cached is None:
+            cached = CachedEmbedder(inner, cfg.embed_cache_path, model_key)
+            live_cache[model_key] = cached
+        else:
+            cached.inner = inner
+        return cached
+
     @app.post('/guide')
     def guide(request: LiveRequest) -> dict:
         try:
-            return select_live(request, OpenAILLM(Config.from_env()))
+            return select_live(request, get_live_llm())
         except Exception:
             raise HTTPException(status_code=503,detail='AI selection unavailable')
 
@@ -58,7 +72,7 @@ def create_app(pipeline: Pipeline | None = None) -> FastAPI:
     def guide_stream(request: LiveRequest):
         def events():
             try:
-                for event in stream_live(request, OpenAILLM(Config.from_env())):
+                for event in stream_live(request, get_live_llm()):
                     yield json.dumps(event,ensure_ascii=False)+'\n'
             except Exception:
                 yield json.dumps({'type':'error','message':'AI terputus. Coba lagi.'})+'\n'

@@ -143,6 +143,9 @@ class CachedEmbedder:
     def chat_json(self, **kwargs) -> dict:
         return self.inner.chat_json(**kwargs)
 
+    def stream_text(self, **kwargs):
+        return self.inner.stream_text(**kwargs)
+
     def embed(self, texts: list[str]) -> list[list[float]]:
         missing = [t for t in dict.fromkeys(texts) if self._key(t) not in self.cache]
         if missing:
