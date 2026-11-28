@@ -115,6 +115,11 @@ class VisibleElement(Loose):
     role: str = ""
     name: str = ""
     automationId: str | None = None
+    enabled: bool | None = None
+    selected: bool | None = None
+    checkedValue: bool | None = None
+    expanded: bool | None = None
+    boundsNorm: list[float] | None = None
 
 
 class RecentAction(Loose):
