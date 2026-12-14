@@ -6,3 +6,5 @@ env/
 htmlcov/
 .coverage
 .venv/
+/datasets/
+/models/

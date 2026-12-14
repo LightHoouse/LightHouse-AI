@@ -1,0 +1,84 @@
+{
+  "sha256": "2a4e5a5457071b9bd1181459502adb4a8618741dc0deaddd37e2359fe7032658",
+  "features": [
+    [
+      "similarity",
+      "visible",
+      "active",
+      "document",
+      "offset",
+      "distance",
+      "name_match",
+      "replay",
+      "next",
+      "intent_match",
+      "in_scope",
+      "incidental",
+      "last_match"
+    ],
+    [
+      "same_app",
+      "same_document",
+      "title_overlap",
+      "return_to_document",
+      "copy_paste",
+      "design_section"
+    ]
+  ],
+  "xgboost": "3.1.3",
+  "model_hashes": {
+    "ranker.json": "0674286ec118b53fe4273601487d2241dfc5e81d7636a16cda33876f5f881793",
+    "segmentation.json": "eafe89c52c3f1742cad89906057e61e30433f1aad926d93632e9162388cfb50f"
+  },
+  "counts": {
+    "train": {
+      "recordings": 519,
+      "queries": 4712,
+      "boundaries": 2385
+    },
+    "test": {
+      "recordings": 153,
+      "queries": 1391,
+      "boundaries": 790
+    }
+  },
+  "test_queries": {
+    "lookup": 197,
+    "paraphrase": 23,
+    "repeat": 114,
+    "next": 103,
+    "design": 336,
+    "reference": 48,
+    "same_file": 570
+  },
+  "offline_baseline": {
+    "top1": 0.2048885693745507,
+    "recall5": 0.4651329978432782,
+    "mrr": 0.34878456313914685,
+    "top1_by_kind": {
+      "design": 0.23809523809523808,
+      "lookup": 0.5736040609137056,
+      "next": 0.07766990291262135,
+      "paraphrase": 0.30434782608695654,
+      "reference": 0.0,
+      "repeat": 0.4649122807017544,
+      "same_file": 0.042105263157894736
+    }
+  },
+  "ranker": {
+    "top1": 0.8375269590222861,
+    "recall5": 0.8878504672897196,
+    "mrr": 0.8696410931789627,
+    "top1_by_kind": {
+      "design": 1.0,
+      "lookup": 1.0,
+      "next": 1.0,
+      "paraphrase": 1.0,
+      "reference": 1.0,
+      "repeat": 1.0,
+      "same_file": 0.6035087719298246
+    }
+  },
+  "app_switch_f1": 0.11069182389937107,
+  "segmentation_f1": 0.8770949720670391
+}

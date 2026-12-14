@@ -1,10 +1,14 @@
 # syntax=docker/dockerfile:1
 FROM python:3.13-slim
 WORKDIR /app
-RUN apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends curl libgomp1 && rm -rf /var/lib/apt/lists/*
 COPY requirements.txt ./
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt numpy==2.3.5 scikit-learn==1.8.0 xgboost-cpu==3.1.3
 COPY lab_ai ./lab_ai
+COPY ml ./ml
+COPY artifacts/synthetic-v3 ./artifacts/synthetic-v3
+RUN python -c "from lab_ai.shadow import model; model()"
+ENV LAB_AI_SHADOW=1
 COPY contracts ./contracts
 COPY data ./data
 COPY scripts/serve.py ./serve.py

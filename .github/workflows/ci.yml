@@ -23,6 +23,7 @@ jobs:
         with:
           version: latest
       - run: uv run --with-requirements requirements.txt pytest -q
+      - run: uv run --python 3.13 --with-requirements requirements-training.txt python -m pytest -q tests/test_training.py tests/test_shadow.py
       - run: uv run --with-requirements requirements.txt python eval.py
         env:
           LAB_AI_PROVIDER: fake
