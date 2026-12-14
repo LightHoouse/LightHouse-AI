@@ -116,11 +116,17 @@ def generate(seed=42, count=24):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--v4", action="store_true")
     args = parser.parse_args()
     DATA.parent.mkdir(exist_ok=True)
     rows = list(generate(args.seed))
-    DATA.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf8")
-    print(DATA, len(rows), "recordings,", sum(len(r["queries"]) for r in rows), "queries")
+    path = DATA
+    if args.v4:
+        from training.multitask import extra
+        rows.extend(extra(args.seed))
+        path = DATA.with_name("synthetic-v4.jsonl")
+    path.write_bytes("".join(json.dumps(row) + "\n" for row in rows).encode())
+    print(path, len(rows), "recordings,", sum(len(r["queries"]) for r in rows), "queries")
 
 
 if __name__ == "__main__":

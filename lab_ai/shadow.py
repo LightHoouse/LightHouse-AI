@@ -9,7 +9,7 @@ from pathlib import Path
 from threading import BoundedSemaphore
 
 LOG = logging.getLogger("uvicorn.error")
-VERSION = "synthetic-v3"
+VERSION = "synthetic-v4"
 POOL = ThreadPoolExecutor(max_workers=1, thread_name_prefix="shadow")
 SLOTS = BoundedSemaphore(3)
 
@@ -17,7 +17,10 @@ SLOTS = BoundedSemaphore(3)
 @lru_cache(maxsize=1)
 def model():
     from ml.inference import Predictor
-    return Predictor(Path(__file__).resolve().parents[1] / "artifacts" / VERSION)
+    from ml.semantic import Encoder
+    root = Path(__file__).resolve().parents[1]
+    return Predictor(root / "artifacts" / VERSION,
+                     Encoder(root / "models/e5", transient=True))
 
 
 def compare(request, chosen):

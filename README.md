@@ -58,6 +58,38 @@ on a CPU runtime. The final cell downloads a ZIP with the synthetic dataset, mod
 evaluation report. Regenerate the embedded source after training code changes with
 `python scripts/build_colab.py`.
 
+### V4 shadow model
+
+The notebook runs V4. It downloads a pinned quantized Multilingual E5 Small encoder,
+checks its SHA-256 and embeds questions and control descriptions on CPU. The ZIP
+contains the synthetic data, evaluation report and XGBoost models. Fetch the encoder
+separately to use these models outside Colab. With Python 3.13 and the dependencies
+in `requirements-training.txt`, run the following from the repository root.
+
+```sh
+python -m ml.fetch_e5
+python -m training.prepare_dataset --v4
+python -m training.pipeline train --v4
+python -m training.pipeline evaluate --v4
+```
+
+For inference, pass `ml.semantic.Encoder()` as the second argument to
+`ml.inference.Predictor` with the extracted model directory. The task router uses
+observable frame labels and window titles for Login, Dashboard and Register. It
+keeps the current section across a Notes detour. Training adds groups that contrast
+the correct step with identical actions on other pages and similar actions nearby.
+The segmentation model is evaluated independently and does not decide the route.
+
+The default seed retains the V3 test recordings and adds a separate three-page
+challenge. Read `v3_test` and `multi_test` separately. The old set informed feature
+development. The challenge reuses one held-out phrase per action across layouts.
+Scores measure simulated workflows, not independent classroom questions.
+The Docker image includes the V4 Colab bundle and a checksum-verified encoder.
+Model downloads occur at build time. The shadow worker embeds locally and drops
+question text and nonstandard control descriptions from its E5 cache after scoring.
+
+### Reproduce V3
+
 Run from the repository root with Python 3.13 and uv. No API key or student data is needed.
 
 ```sh
@@ -90,9 +122,10 @@ It cannot link noncontiguous tasks or name a task. Both models use synthetic lab
 ## Shadow mode
 
 The Docker image sets `LAB_AI_SHADOW=1`. For local execution install the training
-requirements and set the same environment variable. Unset defaults to off outside Docker.
+requirements, run `python -m ml.fetch_e5` and set the same environment variable.
+Unset defaults to off outside Docker.
 Set it to `0` and restart to disable comparisons. The reviewed model bundle lives in
-`artifacts/synthetic-v3/`. Retraining writes to a separate directory. To refresh the
+`artifacts/synthetic-v4/`. Retraining writes to a separate directory. To refresh the
 bundle, evaluate the new models and copy both JSON models and metadata together.
 Generated datasets are excluded from Git and Docker.
 

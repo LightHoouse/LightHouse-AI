@@ -1,0 +1,152 @@
+{
+  "sha256": "d153f1b43626229133a64d9d48c64bf12af18d54358f0b93b37876464e62e684",
+  "features": [
+    [
+      "similarity",
+      "visible",
+      "active",
+      "document",
+      "offset",
+      "distance",
+      "name_match",
+      "replay",
+      "next",
+      "intent_match",
+      "in_scope",
+      "incidental",
+      "last_match",
+      "e5",
+      "relative_e5",
+      "task_match",
+      "reference_match"
+    ],
+    [
+      "same_app",
+      "same_document",
+      "title_overlap",
+      "return_to_document",
+      "copy_paste",
+      "design_section"
+    ]
+  ],
+  "xgboost": "3.1.3",
+  "model_hashes": {
+    "ranker.json": "f69dd6acf4c001787b9921d872cde5776c1e7ed28e7a894f84e22538fb389a0c",
+    "segmentation.json": "f6b9125884c3632c30620a2bdf6af8aab4de140b8e99fc299b9cd856f9cd87db"
+  },
+  "counts": {
+    "train": {
+      "recordings": 1399,
+      "queries": 13512,
+      "boundaries": 9425
+    },
+    "test": {
+      "recordings": 373,
+      "queries": 3591,
+      "boundaries": 2550
+    }
+  },
+  "test_queries": {
+    "lookup": 197,
+    "paraphrase": 23,
+    "repeat": 114,
+    "next": 103,
+    "design": 336,
+    "reference": 48,
+    "same_file": 570,
+    "multi_Frame": 220,
+    "multi_Email": 220,
+    "multi_Password": 220,
+    "multi_Copy": 220,
+    "multi_Paste": 220,
+    "multi_Auto layout": 220,
+    "multi_Gap": 220,
+    "multi_Fill": 220,
+    "multi_Export": 220,
+    "multi_Button": 220
+  },
+  "offline_baseline": {
+    "top1": 0.0885547201336675,
+    "recall5": 0.24839877471456417,
+    "mrr": 0.19514258094460926,
+    "top1_by_kind": {
+      "design": 0.23809523809523808,
+      "lookup": 0.5736040609137056,
+      "multi_Auto layout": 0.00909090909090909,
+      "multi_Button": 0.022727272727272728,
+      "multi_Copy": 0.08636363636363636,
+      "multi_Email": 0.00909090909090909,
+      "multi_Export": 0.0,
+      "multi_Fill": 0.0,
+      "multi_Frame": 0.0,
+      "multi_Gap": 0.013636363636363636,
+      "multi_Password": 0.00909090909090909,
+      "multi_Paste": 0.0,
+      "next": 0.07766990291262135,
+      "paraphrase": 0.30434782608695654,
+      "reference": 0.0,
+      "repeat": 0.4649122807017544,
+      "same_file": 0.042105263157894736
+    }
+  },
+  "ranker": {
+    "top1": 0.9167362851573377,
+    "recall5": 1.0,
+    "mrr": 0.9485055230669265,
+    "top1_by_kind": {
+      "design": 1.0,
+      "lookup": 0.9949238578680203,
+      "multi_Auto layout": 1.0,
+      "multi_Button": 1.0,
+      "multi_Copy": 1.0,
+      "multi_Email": 1.0,
+      "multi_Export": 1.0,
+      "multi_Fill": 1.0,
+      "multi_Frame": 1.0,
+      "multi_Gap": 0.0,
+      "multi_Password": 1.0,
+      "multi_Paste": 1.0,
+      "next": 0.8155339805825242,
+      "paraphrase": 1.0,
+      "reference": 1.0,
+      "repeat": 0.9298245614035088,
+      "same_file": 0.9105263157894737
+    }
+  },
+  "app_switch_f1": 0.03444227005870842,
+  "segmentation_f1": 0.9644588045234249,
+  "encoder": "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+  "hard_groups": 8800,
+  "v3_test": {
+    "top1": 0.9432063263838965,
+    "recall5": 1.0,
+    "mrr": 0.9709441648693985,
+    "top1_by_kind": {
+      "design": 1.0,
+      "lookup": 0.9949238578680203,
+      "next": 0.8155339805825242,
+      "paraphrase": 1.0,
+      "reference": 1.0,
+      "repeat": 0.9298245614035088,
+      "same_file": 0.9105263157894737
+    }
+  },
+  "v3_segmentation_f1": 0.8770949720670391,
+  "multi_test": {
+    "top1": 0.9,
+    "recall5": 1.0,
+    "mrr": 0.9343181818181818,
+    "top1_by_kind": {
+      "multi_Auto layout": 1.0,
+      "multi_Button": 1.0,
+      "multi_Copy": 1.0,
+      "multi_Email": 1.0,
+      "multi_Export": 1.0,
+      "multi_Fill": 1.0,
+      "multi_Frame": 1.0,
+      "multi_Gap": 0.0,
+      "multi_Password": 1.0,
+      "multi_Paste": 1.0
+    }
+  }
+}

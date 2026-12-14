@@ -44,6 +44,8 @@ def test_packaged_predictions():
     assert model.rank(lesson("Tadi nyalin teks dari catatan pakai apa?"))[0] == "S7"
     result = shadow.compare(request, "S2")
     assert result["live_rank"] == 1
+    assert result["version"] == "synthetic-v4"
+    assert not any(k.startswith("query:") for k in model.encoder.cache)
     assert result["parts"] == 5
     assert "Login" not in json.dumps(result)
 
@@ -86,3 +88,21 @@ def test_disabled_or_busy_drops_work(monkeypatch):
     monkeypatch.setenv("LAB_AI_SHADOW", "1")
     monkeypatch.setattr(shadow, "SLOTS", shadow.BoundedSemaphore(0))
     shadow.observe(lesson(), None)
+
+
+def test_v4_disagreement_does_not_override_live(monkeypatch, caplog):
+    pytest.importorskip("xgboost")
+    monkeypatch.delenv("LAB_AI_SERVICE_TOKEN", raising=False)
+    monkeypatch.setenv("LAB_AI_SHADOW", "1")
+    monkeypatch.setattr(server, "OpenAILLM", lambda cfg: None)
+    original = dict(stepId="S12", mode="guide", explanation="Live answer")
+    monkeypatch.setattr(server, "select_live", lambda *args: original)
+    caplog.set_level("INFO", logger="uvicorn.error")
+    req = lesson()
+    with TestClient(server.create_app()) as client:
+        assert client.post("/guide", json=req.model_dump()).json() == original
+    shadow.POOL.submit(lambda: None).result(timeout=30)
+    line = next(r.message for r in caplog.records if r.message.startswith("ml_shadow {"))
+    data = json.loads(line.removeprefix("ml_shadow "))
+    assert data["version"] == "synthetic-v4" and data["live_rank"] is None
+    assert data["candidates"] > 0 and req.question not in line

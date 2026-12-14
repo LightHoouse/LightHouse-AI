@@ -8,13 +8,19 @@ import xgboost as xgb
 
 from lab_ai.live import LiveRequest
 from ml.features import RANK, SEGMENT, rank_rows, segment_rows
-from ml.focus import scope
 
 
 class Predictor:
-    def __init__(self, directory: Path):
+    def __init__(self, directory: Path, encoder=None):
         meta = json.loads((directory / "metadata.json").read_text())
-        if meta["features"] != [RANK, SEGMENT]:
+        self.encoder = encoder
+        names = RANK
+        if encoder is not None:
+            from ml.semantic import FEATURES, REVISION
+            names = FEATURES
+            if meta.get("encoder") != REVISION:
+                raise ValueError("Incompatible semantic encoder")
+        if meta["features"] != [names, SEGMENT]:
             raise ValueError("Incompatible feature schema")
         for name in ("ranker.json", "segmentation.json"):
             if hashlib.sha256((directory / name).read_bytes()).hexdigest() != meta["model_hashes"][name]:
@@ -25,8 +31,13 @@ class Predictor:
         self.classifier.load_model(directory / "segmentation.json")
 
     def rank(self, request: LiveRequest, k=5):
-        scores = self.ranker.predict(np.asarray(list(rank_rows(request))))
-        allowed = scope(request)
+        if self.encoder is None:
+            rows = list(rank_rows(request))
+        else:
+            from ml.semantic import features
+            rows = list(features(request, self.encoder))
+        scores = self.ranker.predict(np.asarray(rows))
+        allowed = {i for i, row in enumerate(rows) if row[RANK.index("in_scope")]}
         return [request.steps[i].stepId for i in np.argsort(-scores, kind="stable")
                 if i in allowed][:max(k, 0)]
 

@@ -16,7 +16,7 @@ from training.prepare_dataset import DATA
 MODELS = Path("models/synthetic-v3")
 
 
-def examples(records):
+def examples(records, encoder=None, hard=False):
     rank, labels, groups, boundaries, changes, kinds = [], [], [], [], [], []
     for r in records:
         steps = [RecordedStep.model_validate(s) for s in r["steps"]]
@@ -33,9 +33,27 @@ def examples(records):
             req = LiveRequest(steps=steps, **fields)
             if correct not in ids or req.currentStepId not in ids:
                 raise ValueError("Unknown step in " + r["id"])
-            rank.extend(rank_rows(req))
-            labels.extend(int(s.stepId == correct) for s in steps)
-            groups.append(len(steps))
+            if encoder is None:
+                rows = list(rank_rows(req))
+            else:
+                from ml.semantic import features, action
+                rows = list(features(req, encoder))
+            truth = [int(s.stepId == correct) for s in steps]
+            rank.extend(rows)
+            labels.extend(truth)
+            groups.append(len(rows))
+            if hard and encoder is not None and kinds[-1].startswith("multi_"):
+                # Extra pairwise group: identical controls in other frames, plus
+                # semantically close distractors. Never include labels in features.
+                target = truth.index(1)
+                names = [action(s) for s in steps]
+                difficult = {i for i, name in enumerate(names) if name == names[target]}
+                difficult.update(sorted(range(len(rows)), key=lambda i: -rows[i][-4])[:6])
+                for i in sorted(difficult):
+                    rank.append(rows[i])
+                    labels.append(truth[i])
+                groups.append(len(difficult))
+                kinds.append("hard_negative")
     return (np.asarray(rank), np.asarray(labels), groups, np.asarray(boundaries),
             np.asarray(changes), kinds)
 
@@ -56,7 +74,11 @@ def ranking_metrics(scores, labels, groups, kinds):
                               for k in sorted(set(kinds))})
 
 
-def run(train, data=DATA, directory=MODELS):
+def run(train, data=DATA, directory=MODELS, encoder=None):
+    names = RANK
+    if encoder is not None:
+        from ml.semantic import FEATURES, REVISION
+        names = FEATURES
     raw = data.read_bytes()
     digest = hashlib.sha256(raw).hexdigest()
     records = [json.loads(line) for line in raw.splitlines()]
@@ -72,7 +94,7 @@ def run(train, data=DATA, directory=MODELS):
     seg_path = directory / "segmentation.json"
     meta_path = directory / "metadata.json"
     if train:
-        x, y, group, b, c, _ = examples(splits["train"])
+        x, y, group, b, c, _ = examples(splits["train"], encoder, hard=True)
         ranker.fit(x, y, group=group)
         classifier.fit(b, c)
         directory.mkdir(parents=True, exist_ok=True)
@@ -80,17 +102,17 @@ def run(train, data=DATA, directory=MODELS):
         classifier.save_model(seg_path)
     else:
         meta = json.loads(meta_path.read_text())
-        if (meta["sha256"] != digest or meta["features"] != [RANK, SEGMENT]
+        if (meta["sha256"] != digest or meta["features"] != [names, SEGMENT]
                 or any(hashlib.sha256((directory / name).read_bytes()).hexdigest() != value
                        for name, value in meta["model_hashes"].items())):
             raise ValueError("Dataset, model or feature mismatch. Retrain first.")
     ranker.load_model(rank_path)
     classifier.load_model(seg_path)
-    x, y, group, b, c, kinds = examples(splits["test"])
+    x, y, group, b, c, kinds = examples(splits["test"], encoder)
     baseline = x[:, 0] + .1 * x[:, 1] + .1 * x[:, 2]
     ranked = np.where(x[:, RANK.index("in_scope")], ranker.predict(x), -np.inf)
     report = dict(
-        sha256=digest, features=[RANK, SEGMENT], xgboost=xgb.__version__,
+        sha256=digest, features=[names, SEGMENT], xgboost=xgb.__version__,
         model_hashes={p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in [rank_path, seg_path]},
         counts={s: dict(recordings=len(rows), queries=sum(len(r["queries"]) for r in rows),
                         boundaries=sum(len(r["starts"])-1 for r in rows)) for s, rows in splits.items()},
@@ -100,6 +122,17 @@ def run(train, data=DATA, directory=MODELS):
         app_switch_f1=float(f1_score(c, 1 - b[:, 0])),
         segmentation_f1=float(f1_score(c, classifier.predict(b))),
     )
+    if encoder is not None:
+        report["encoder"] = REVISION
+        report["hard_groups"] = sum(q["kind"].startswith("multi_") for r in splits["train"] for q in r["queries"])
+        legacy = [r for r in splits["test"] if not r["id"].startswith("multi-")]
+        assert splits["test"][:len(legacy)] == legacy
+        n = sum(len(r["queries"]) for r in legacy)
+        cut = sum(group[:n])
+        boundary = sum(len(r["starts"])-1 for r in legacy)
+        report["v3_test"] = ranking_metrics(ranked[:cut], y[:cut], group[:n], kinds[:n])
+        report["v3_segmentation_f1"] = float(f1_score(c[:boundary], classifier.predict(b[:boundary])))
+        report["multi_test"] = ranking_metrics(ranked[cut:], y[cut:], group[n:], kinds[n:])
     if train:
         meta_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf8")
     return report
@@ -108,4 +141,11 @@ def run(train, data=DATA, directory=MODELS):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["train", "evaluate"])
-    print(json.dumps(run(parser.parse_args().action == "train"), indent=2))
+    parser.add_argument("--v4", action="store_true")
+    args = parser.parse_args()
+    options = {}
+    if args.v4:
+        from ml.semantic import Encoder
+        options.update(data=DATA.with_name("synthetic-v4.jsonl"),
+                       directory=MODELS.with_name("synthetic-v4"), encoder=Encoder())
+    print(json.dumps(run(args.action == "train", **options), indent=2))
