@@ -1,10 +1,5 @@
 __pycache__/
-.venv/
 .pytest_cache/
 .env
 .coverage
 htmlcov/
-datasets/
-models/
-training/
-data/.embedding_cache.json

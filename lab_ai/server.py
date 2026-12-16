@@ -14,7 +14,6 @@ import secrets
 from .config import Config
 from .llm import CachedEmbedder, OpenAILLM
 from .live import LiveRequest, select_live, stream_live
-from .shadow import observe
 
 from .models import Snapshot
 from .pipeline import Pipeline, build_pipeline
@@ -65,9 +64,7 @@ def create_app(pipeline: Pipeline | None = None) -> FastAPI:
     @app.post('/guide')
     def guide(request: LiveRequest) -> dict:
         try:
-            result = select_live(request, get_live_llm())
-            observe(request, result.get("stepId"))
-            return result
+            return select_live(request, get_live_llm())
         except Exception:
             raise HTTPException(status_code=503,detail='AI selection unavailable')
 
@@ -76,8 +73,6 @@ def create_app(pipeline: Pipeline | None = None) -> FastAPI:
         def events():
             try:
                 for event in stream_live(request, get_live_llm()):
-                    if event.get("type") == "selection":
-                        observe(request, event.get("stepId"))
                     yield json.dumps(event,ensure_ascii=False)+'\n'
             except Exception:
                 yield json.dumps({'type':'error','message':'AI terputus. Coba lagi.'})+'\n'
