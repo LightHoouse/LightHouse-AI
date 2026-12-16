@@ -99,3 +99,18 @@ def test_conversational_answers_receive_ordered_context_and_history(question,mod
     events=list(stream_live(req,ContextModel(None)))
     assert events[0]=={'type':'selection','stepId':None,'mode':mode}
     assert events[-1]['type']=='done'
+
+
+def test_select_live_passes_active_controls_and_aliases_polygon_triangle():
+    import json
+    steps=[{'stepId':f's{i}','seq':i,'process':'chrome','event':'click','target':{'automationId':'','name':f'Layer {i}','controlType':'Button'}} for i in range(1,25)]
+    steps.append({'stepId':'poly','seq':25,'process':'chrome','event':'click','target':{'automationId':'','name':'Polygon','controlType':'MenuItem'}})
+    seen={}
+    class Inspect(Model):
+        def chat_json(self,**kwargs):
+            seen['payload']=json.loads(kwargs['user'])
+            return {'stepId':'poly','explanation':'Pick Polygon.'}
+    req=LiveRequest.model_validate({'question':'how to select triangle?','process':'chrome','activeProcess':'chrome','steps':steps,'visibleElements':[{'name':'Rectangle','selected':True},{'name':'Move','selected':False}]})
+    assert select_live(req,Inspect('poly'))['stepId']=='poly'
+    assert seen['payload']['studentActiveControls']==['Rectangle']
+    assert 'poly' in {c['stepId'] for c in seen['payload']['candidates']}

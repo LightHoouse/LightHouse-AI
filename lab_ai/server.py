@@ -9,6 +9,7 @@ from __future__ import annotations
 from fastapi import FastAPI, Request, HTTPException
 from fastapi.responses import JSONResponse, StreamingResponse
 import json
+import logging
 import os
 import secrets
 from .config import Config
@@ -72,7 +73,8 @@ def create_app(pipeline: Pipeline | None = None) -> FastAPI:
     def vision_label_click(request: VisionClickRequest) -> dict:
         try:
             return label_click_crop(request, get_live_llm())
-        except Exception:
+        except Exception as exc:
+            logging.getLogger('uvicorn.error').warning('vision_label_click failed type=%s', type(exc).__name__)
             return {'label': '', 'controlType': 'Button'}
 
     @app.post('/guide/stream')
