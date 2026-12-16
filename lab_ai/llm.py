@@ -103,6 +103,45 @@ class OpenAILLM:
         )
         return json.loads(res.output_text or "{}")
 
+    def chat_json_image(
+        self,
+        *,
+        system: str,
+        user_text: str,
+        image_base64: str,
+        schema_name: str,
+        schema: dict,
+    ) -> dict:
+        kwargs = {}
+        if self.cfg.temperature is not None:
+            kwargs["temperature"] = self.cfg.temperature
+        res = self.client.responses.create(
+            model=self.cfg.chat_model,
+            input=[
+                {"role": "system", "content": system},
+                {
+                    "role": "user",
+                    "content": [
+                        {"type": "input_text", "text": user_text},
+                        {
+                            "type": "input_image",
+                            "image_url": f"data:image/jpeg;base64,{image_base64}",
+                        },
+                    ],
+                },
+            ],
+            text={
+                "format": {
+                    "type": "json_schema",
+                    "name": schema_name,
+                    "strict": True,
+                    "schema": schema,
+                }
+            },
+            **kwargs,
+        )
+        return json.loads(res.output_text or "{}")
+
     def stream_text(self, *, system: str, user: str):
         kwargs = {} if self.cfg.temperature is None else {"temperature": self.cfg.temperature}
         completed = False
@@ -142,6 +181,9 @@ class CachedEmbedder:
 
     def chat_json(self, **kwargs) -> dict:
         return self.inner.chat_json(**kwargs)
+
+    def chat_json_image(self, **kwargs) -> dict:
+        return self.inner.chat_json_image(**kwargs)
 
     def stream_text(self, **kwargs):
         return self.inner.stream_text(**kwargs)

@@ -13,7 +13,7 @@ import os
 import secrets
 from .config import Config
 from .llm import CachedEmbedder, OpenAILLM
-from .live import LiveRequest, select_live, stream_live
+from .live import LiveRequest, VisionClickRequest, label_click_crop, select_live, stream_live
 
 from .models import Snapshot
 from .pipeline import Pipeline, build_pipeline
@@ -67,6 +67,13 @@ def create_app(pipeline: Pipeline | None = None) -> FastAPI:
             return select_live(request, get_live_llm())
         except Exception:
             raise HTTPException(status_code=503,detail='AI selection unavailable')
+
+    @app.post('/vision/label-click')
+    def vision_label_click(request: VisionClickRequest) -> dict:
+        try:
+            return label_click_crop(request, get_live_llm())
+        except Exception:
+            return {'label': '', 'controlType': 'Button'}
 
     @app.post('/guide/stream')
     def guide_stream(request: LiveRequest):
